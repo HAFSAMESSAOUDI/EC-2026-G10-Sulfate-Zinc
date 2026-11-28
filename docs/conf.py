@@ -1,0 +1,12 @@
+project = 'G10 — Valorisation de résidus métallurgiques en sulfate de zinc : modélisation d’une unité d’évaporation-cristallisation.'
+author = 'Machhoud Ilham ; Eddahbi Mariem'
+copyright = '2026, ' + author
+language = 'fr'
+extensions = ['sphinx.ext.mathjax', 'sphinx.ext.githubpages']
+html_theme = 'alabaster'
+html_title = project
+html_static_path = ['_static']
+html_css_files = ['custom.css']
+html_theme_options = {'fixed_sidebar': True, 'page_width': '1160px', 'sidebar_width': '260px'}
+exclude_patterns = ['_build', 'Thumbs.db', '.DS_Store']
+nitpicky = True
