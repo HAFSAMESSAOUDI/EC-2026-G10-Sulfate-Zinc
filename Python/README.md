@@ -1,7 +1,11 @@
-# Modèles scientifiques Python
+# Modèles scientifiques Python — Groupe 10
 
-Déposer les sources, les données d'entrée et un fichier `requirements.txt` avec les versions des dépendances. Indiquer la version Python retenue et la commande de lancement réelle.
+## Version Python
+- Python 3.13.7
 
-Séparer les bilans, les propriétés thermodynamiques, les équilibres solide-liquide, le solveur et les scénarios. Ajouter les contrôles utiles : fermeture des bilans, cohérence des unités, valeurs limites et comparaison à des données de référence.
+## Dépendances
+Voir `requirements.txt`.
 
-Aucun modèle scientifique n'est implémenté dans cette structure initiale.
+## Commande de lancement
+```bash
+python bilans.py
