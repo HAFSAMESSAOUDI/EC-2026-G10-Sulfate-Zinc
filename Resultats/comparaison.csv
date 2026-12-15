@@ -1,1 +1,12 @@
 scenario,grandeur,unite,valeur_DWSIM,valeur_Python,ecart_absolu,ecart_relatif_pct,reference_et_commentaire
+nominal,Debit alimentation (filtrat frais),kg/h,1000.00,1000.00,0.00,0.00,Base de calcul commune
+nominal,Debit total traite (frais + recyclage),kg/h,1125.79,1124.99,0.80,0.07,DWSIM flux 11 ; Python boucle de recyclage
+nominal,Debit de recyclage R,kg/h,125.79,124.99,0.80,0.64,DWSIM flux 12 ; Python splitter 90.75 %
+nominal,Vapeur evaporee,kg/h,724.54,724.10,0.44,0.06,DWSIM Vapeur d'eau ; Python bilan évaporation
+nominal,Cristaux ZnSO4 anhydre,kg/h,262.65,263.16,0.51,0.19,DWSIM CRY-1 ; Python bilan solubilité
+nominal,Liqueur mere totale,kg/h,138.61,137.73,0.88,0.63,DWSIM sortie CRY-1 ; Python eau + ZnSO4 dissous
+nominal,Purge (non recyclee),kg/h,12.74,12.74,0.00,0.00,DWSIM sortie purge ; Python complement du recyclage
+nominal,Produit commercial ZnSO4·7H2O,kg/h,467.50,468.75,1.25,0.27,Conversion facteur 1.78
+nominal,Rendement cristallisation,%,86.30,86.40,0.10,0.12,CRY-1 vs bilan Python
+nominal,Chaleur Heater,kW,109.99,,,,"DWSIM calcul direct ; non modélisé en Python"
+nominal,Chaleur CRY-1,kW,-88.99,,,,"DWSIM calcul direct ; non modélisé en Python"
