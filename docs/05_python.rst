@@ -8,8 +8,8 @@ Architecture du code et dépendances
 
 Le dossier ``Python/`` est structuré autour de deux scripts principaux et d'un fichier de dépendances (``Python/requirements.txt``)[cite: 5, 6] :
 
-* ``Python/bilans.py`` : Résout de manière itérative les bilans de matière en régime permanent de l'unité complète (alimentation fraîche, évaporateur, cristalliseur à 28 °C, diviseur/recyclage à 90,75 %), vérifie la fermeture du bilan global et exporte les résultats dans ``Resultats/comparaison_python.csv``[cite: 5].
-* ``Python/graphiques.py`` : Exploite la fonction ``bilan(T_crist_C)`` et la bibliothèque ``matplotlib`` pour tracer et sauvegarder les courbes de sensibilité du rendement de cristallisation et du débit de vapeur évaporée dans ``Resultats/graphiques/``[cite: 6].
+- ``Python/bilans.py`` : Résout de manière itérative les bilans de matière en régime permanent de l'unité complète (alimentation fraîche, évaporateur, cristalliseur à 28 °C, diviseur/recyclage à 90,75 %), vérifie la fermeture du bilan global et exporte les résultats dans ``Resultats/comparaison_python.csv``.
+- ``Python/graphiques.py`` : Exploite la fonction ``bilan(T_crist_C)`` et la bibliothèque ``matplotlib`` pour tracer et sauvegarder les courbes de sensibilité du rendement de cristallisation et du débit de vapeur évaporée dans ``Resultats/graphiques/``.
 
 Installation et exécution
 -------------------------
