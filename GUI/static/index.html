@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ZnSO₄·7H₂O – Simulateur évaporation-cristallisation</title>
+<meta name="claude:search" content="Application de simulation du procédé de production de sulfate de zinc heptahydraté par évaporation-cristallisation, calibrée sur une simulation DWSIM. On saisit les paramètres, on obtient bilans, énergies et graphes, avec historique, export CSV/PDF et lecture du brevet CN 112708777 B en chinois ou en français. Thème sombre type tableau de bord de génie des procédés.">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#07131f;--card:rgba(15,38,58,.72);--line:rgba(120,200,230,.22);--tx:#e6f3fa;--mut:#8fb1c4;--ac:#2ee6c5;--ac2:#4aa8ff;--wa:#ffb84a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,"Segoe UI",system-ui,sans-serif;color:var(--tx);min-height:100vh;background:radial-gradient(1200px 600px at 10% -10%,#0f4c5c55,transparent),radial-gradient(900px 600px at 100% 10%,#1d3f8c55,transparent),linear-gradient(160deg,#07131f,#0a2236 60%,#06101a);background-attachment:fixed;overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
+.bg i{position:absolute;width:60px;height:60px;border:1px solid var(--line);transform:rotate(45deg);animation:fl 18s linear infinite;opacity:.5;border-radius:6px}
+@keyframes fl{from{transform:translateY(105vh) rotate(0)}to{transform:translateY(-15vh) rotate(360deg)}}
+main,nav{position:relative;z-index:1}
+nav{display:flex;gap:6px;align-items:center;padding:12px 20px;background:rgba(7,19,31,.7);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);flex-wrap:wrap;position:sticky;top:0;z-index:5}
+nav b{margin-right:auto;font-size:15px;letter-spacing:.3px;display:flex;align-items:center;gap:8px}
+nav button{background:none;border:1px solid transparent;color:var(--mut);padding:8px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+nav button.on,nav button:hover{color:var(--tx);border-color:var(--line);background:rgba(46,230,197,.08)}
+main{max-width:1080px;margin:0 auto;padding:24px 20px 60px}
+.pg{display:none}.pg.on{display:block;animation:in .4s}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.hero{text-align:center;padding:40px 10px 20px}
+.hero svg{width:120px;height:120px;filter:drop-shadow(0 0 24px #2ee6c577)}
+h1{font-size:clamp(24px,4.4vw,42px);margin:16px 0 10px;line-height:1.2}
+h1 span{background:linear-gradient(90deg,var(--ac),var(--ac2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--mut);max-width:680px;margin:0 auto 26px;line-height:1.6}
+.btn{background:linear-gradient(90deg,var(--ac),var(--ac2));color:#04141f;border:0;padding:14px 34px;border-radius:999px;font:inherit;font-weight:700;font-size:16px;cursor:pointer;box-shadow:0 8px 30px #2ee6c533}
+.btn:hover{transform:translateY(-1px)}
+.btn.g{background:transparent;color:var(--tx);border:1px solid var(--line);box-shadow:none;padding:10px 20px;font-size:14px;font-weight:500}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;backdrop-filter:blur(6px);margin-bottom:18px}
+.info{cursor:pointer;display:flex;gap:16px;align-items:center;max-width:720px;margin:26px auto 0;text-align:left;transition:.2s}
+.info:hover{border-color:var(--ac)}
+.info .ic{font-size:30px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+label{display:block;font-size:13px;color:var(--mut);margin-bottom:5px}
+input[type=number]{width:100%;background:#0a2236;border:1px solid var(--line);color:var(--tx);border-radius:10px;padding:10px 12px;font:inherit}
+input:focus{outline:2px solid var(--ac);outline-offset:0}
+h2{margin:0 0 14px;font-size:22px}h3{margin:0 0 10px;font-size:16px;color:var(--ac)}
+.kpi{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(170px,1fr))}
+.kpi div{background:rgba(46,230,197,.06);border:1px solid var(--line);border-radius:14px;padding:14px}
+.kpi small{color:var(--mut);display:block;font-size:12px}.kpi b{font-size:24px}.kpi em{font-style:normal;font-size:12px;color:var(--mut)}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}th{color:var(--mut);font-weight:500}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.tabs button{flex:1;min-width:200px;padding:18px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--tx);cursor:pointer;font:inherit;text-align:left}
+.tabs button.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
+.tabs small{display:block;color:var(--mut);margin-top:4px}
+ol.st{padding-left:20px;line-height:1.7}ol.st li{margin-bottom:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}.chips span{border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:13px;color:var(--mut)}
+svg.ch{width:100%;height:auto}
+.note{font-size:12.5px;color:var(--mut);line-height:1.5}
+.flow{overflow-x:auto}
+@media print{.bg,nav,.row,.no{display:none!important}body{background:#fff;color:#000}.card{border-color:#999;color:#000}}
+a.btn{text-decoration:none;display:inline-block}[hidden]{display:none!important}.dw img{width:100%;border-radius:12px;background:#fff;margin:8px 0}</style></head><body>
+<div class="bg" id="bg"></div>
+<nav><b><svg width="26" height="26" viewBox="0 0 64 64"><path d="M32 4l20 14v28L32 60 12 46V18z" fill="none" stroke="#2ee6c5" stroke-width="4"/><path d="M12 18l20 14 20-14M32 32v28" stroke="#4aa8ff" stroke-width="3" fill="none"/></svg>ZnSO₄·7H₂O Simulateur</b>
+<button data-p="home" class="on">Accueil</button><button data-p="patent">Documentation</button><button data-p="input">Simulation</button><button data-p="res">Résultats</button><button data-p="hist">Historique</button></nav>
+<main>
+<section class="pg on" id="home"><div class="hero">
+<svg viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2ee6c5"/><stop offset="1" stop-color="#4aa8ff"/></linearGradient></defs><path d="M32 3l22 15v28L32 61 10 46V18z" fill="url(#g)" opacity=".18" stroke="url(#g)" stroke-width="2.5"/><path d="M10 18l22 15 22-15M32 33v28" stroke="url(#g)" stroke-width="2" fill="none"/><text x="32" y="38" text-anchor="middle" font-size="11" font-weight="700" fill="#e6f3fa">Zn</text></svg>
+<h1>Bienvenue dans l’application qui simule la production de <span>sulfate de zinc heptahydraté (ZnSO₄·7H₂O)</span> par évaporation-cristallisation</h1>
+<button class="btn" data-go="input">Commencer →</button>
+<div class="card info" data-go="patent"><div class="ic">📄</div><div><b>Cliquez ici pour en savoir plus</b><div class="note">Procédé complet, brevet CN 112708777 B (Jiangxi Ruifeng) en version chinoise ou française, et explication de chaque étape. <u>Voir la documentation</u></div></div></div>
+<p class="note" style="margin-top:30px">Machhoud Ilham · Eddahbi Mariem — Encadrante : Mme Hafsa Messaoudi</p></div></section>
+
+<section class="pg" id="patent"><h2>Documentation</h2>
+<div class="card"><h3>📥 Documents à télécharger</h3><div class="row"><a class="btn g" href="docs/brevet_CN112708777B_chinois.pdf" download>⬇ Brevet CN 112708777 B – version chinoise (PDF)</a><a class="btn g" href="docs/brevet_CN112708777B_francais.pdf" download>⬇ Brevet CN 112708777 B – traduction française (PDF)</a><a class="btn g" id="dwx" href="docs/sulfate_zinc.dwxmz" download hidden>⬇ Fichier DWSIM (sulfate_zinc.dwxmz)</a></div></div>
+<div class="card dw"><h3>Simulation DWSIM</h3><p class="note">DWSIM 10.2.16.0 · paquet thermodynamique NRTL (Electrolyte NRTL et Pitzer indisponibles en version gratuite) · solveur séquentiel avec recyclage R-1 convergé · le solide calculé est du ZnSO₄ anhydre, converti en heptahydrate par le facteur 1,78.</p>
+<div class="tbl"><table><tr><th>Grandeur (scénario nominal)</th><th>Valeur</th></tr><tr><td>Alimentation (28 °C, 34 % ZnSO₄)</td><td>1000 kg/h</td></tr><tr><td>HEATER (130 °C)</td><td>109,99 kW</td></tr><tr><td>FLASH SEPARATOR</td><td>−46,66 kW</td></tr><tr><td>CRY-1 (28 °C)</td><td>−88,99 kW</td></tr><tr><td>Cristaux ZnSO₄ anhydre</td><td>262,65 kg/h</td></tr><tr><td>Produit ZnSO₄·7H₂O</td><td>467,5 kg/h</td></tr><tr><td>Rendement de cristallisation</td><td>86,3 %</td></tr></table></div>
+<h3 style="margin-top:16px">Flowsheet</h3><img src="img/flowsheet_dwsim.png" alt="Flowsheet DWSIM">
+<h3>Études de sensibilité DWSIM</h3><div class="grid"><img src="img/rendement_vs_T.png" alt="Rendement vs T"><img src="img/vapeur_vs_concentration.png" alt="Vapeur vs concentration"></div></div>
+<h3>Lecture en ligne du brevet</h3>
+<div class="tabs"><button id="tzh" data-l="zh">🇨🇳 Version chinoise<small>Texte original du brevet (résumé des revendications)</small></button><button id="tfr" data-l="fr" class="on">🇫🇷 Version française<small>Traduction du même contenu</small></button></div>
+<div class="card" id="ptxt"></div>
+<div class="card"><h3>Schéma du procédé simulé (DWSIM)</h3><div class="flow" id="flow"></div></div>
+<div class="row"><button class="btn" data-go="input">Lancer la simulation →</button><button class="btn g" data-go="home">← Retour à l’accueil</button></div></section>
+
+<section class="pg" id="input"><h2>Données d’entrée</h2><p class="note">Les valeurs par défaut correspondent au cas DWSIM (scénario nominal).</p>
+<div class="card"><div class="grid" id="fields"></div>
+<div class="row"><button class="btn" id="calc">Calculer</button><button class="btn g" data-go="home">← Accueil</button></div></div></section>
+
+<section class="pg" id="res"><h2>Résultats de la simulation</h2><div id="out"><div class="card">Aucun calcul pour l’instant. Lancez une simulation.</div></div></section>
+
+<section class="pg" id="hist"><h2>Historique des calculs</h2><div class="card tbl" id="htab"></div><div class="row"><button class="btn g" id="clr">Effacer l’historique</button><button class="btn g" data-go="home">← Accueil</button></div></section>
+</main>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+for(let i=0;i<14;i++){const e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.animationDuration=14+Math.random()*20+"s";e.style.animationDelay=-Math.random()*20+"s";e.style.transform="scale("+(.5+Math.random())+")";$("#bg").appendChild(e)}
+const DEF={F:1000,w:34,Tf:28,Te:130,Tc:28,xc:76};
+const FIELDS=[["F","Débit du filtrat frais (kg/h)",50,5000],["w","Teneur en ZnSO₄ du filtrat (% massique)",10,45],["Tf","Température d’alimentation (°C)",10,60],["Te","Température d’évaporation (°C)",100,140],["Tc","Température de cristallisation (°C)",15,40],["xc","Concentration cible du concentré (% massique ZnSO₄)",50,76]];
+$("#fields").innerHTML=FIELDS.map(f=>`<div><label>${f[1]}</label><input type="number" id="i_${f[0]}" min="${f[2]}" max="${f[3]}" step="any"></div>`).join("");
+function setIn(v){FIELDS.forEach(f=>$("#i_"+f[0]).value=v[f[0]])}setIn(DEF);
+const XV=[[50,692.4],[55,703.3],[60,710.7],[65,716.2],[70,720.3],[76,724.1]];
+function interp(x){x=Math.min(76,Math.max(50,x));for(let i=1;i<XV.length;i++)if(x<=XV[i][0]){const a=XV[i-1],b=XV[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return XV[5][1]}
+const yld=T=>Math.max(30,Math.min(99,88.9-0.3157*(T-20)));
+function model(p){const k=p.F/1000,r=p.w/34,Y=yld(p.Tc),cr=p.F*p.w/100*0.895*Y/100;
+return{Y,mix:p.F+125.79*k,vap:interp(p.xc)*k*((100-p.w)/66),cr,hep:cr*1.78,ml:138.61*k*r*((100-Y)/13.7),conc:351.46*k*r,
+qH:109.99*k*(p.Te-p.Tf)/102,qF:-46.66*k,qC:-88.99*k*r*(1+0.012*(28-p.Tc)),sat:0.43}}
+const f1=x=>x.toLocaleString("fr-FR",{maximumFractionDigits:1,minimumFractionDigits:1});
+function chart(pts,xl,yl,col,mark,title){const W=520,H=300,m={l:58,r:16,t:30,b:46};const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const pad=(y1-y0||1)*.15;y0-=pad;y1+=pad;
+const X=v=>m.l+(v-x0)/(x1-x0||1)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s=`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><text x="${W/2}" y="18" text-anchor="middle" fill="#e6f3fa" font-size="13">${title}</text>`;
+for(let i=0;i<=4;i++){const v=y0+(y1-y0)*i/4,y=Y(v);s+=`<line x1="${m.l}" x2="${W-m.r}" y1="${y}" y2="${y}" stroke="#78c8e6" stroke-opacity=".15"/><text x="${m.l-8}" y="${y+4}" text-anchor="end" fill="#8fb1c4" font-size="11">${v.toFixed(y1-y0<10?1:0)}</text>`}
+for(let i=0;i<=5;i++){const v=x0+(x1-x0)*i/5;s+=`<text x="${X(v)}" y="${H-m.b+16}" text-anchor="middle" fill="#8fb1c4" font-size="11">${v.toFixed(x1-x0<10?1:0)}</text>`}
+s+=`<path d="${pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("")}" fill="none" stroke="${col}" stroke-width="2.5"/>`+pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3" fill="${col}"/>`).join("");
+if(mark)s+=`<line x1="${X(mark[0])}" x2="${X(mark[0])}" y1="${m.t}" y2="${H-m.b}" stroke="#ffb84a" stroke-dasharray="4 4"/><circle cx="${X(mark[0])}" cy="${Y(mark[1])}" r="6" fill="#ffb84a"/><text x="${Math.min(X(mark[0])+8,W-110)}" y="${Math.max(Y(mark[1])-10,m.t+12)}" fill="#ffb84a" font-size="12">Votre cas : ${mark[1].toFixed(1)}</text>`;
+return s+`<text x="${W/2}" y="${H-6}" text-anchor="middle" fill="#8fb1c4" font-size="12">${xl}</text><text transform="translate(14 ${H/2}) rotate(-90)" text-anchor="middle" fill="#8fb1c4" font-size="12">${yl}</text></svg>`}
+let cur=null;
+function show(r){cur=r;const{p,m}=r;const rows=[["Débit après mélange (alimentation + recyclage)",m.mix,"kg/h"],["Concentré (sortie flash liquide)",m.conc,"kg/h"],["Vapeur d’eau évaporée",m.vap,"kg/h"],["Cristaux ZnSO₄ anhydre",m.cr,"kg/h"],["Produit ZnSO₄·7H₂O (× 1,78)",m.hep,"kg/h"],["Liqueur mère",m.ml,"kg/h"],["Puissance HEATER",m.qH,"kW"],["Puissance FLASH",m.qF,"kW"],["Puissance CRY-1",m.qC,"kW"]];
+const yp=[],vp=[],fp=[];for(let T=20;T<=35;T++)yp.push([T,yld(T)]);for(let x=50;x<=76;x+=2)vp.push([x,interp(x)*p.F/1000*((100-p.w)/66)]);for(let F=200;F<=2000;F+=200)fp.push([F,model({...p,F}).hep]);
+$("#out").innerHTML=`<div class="kpi"><div><small>Produit ZnSO₄·7H₂O</small><b>${f1(m.hep)}</b> <em>kg/h</em></div><div><small>Rendement de cristallisation</small><b>${f1(m.Y)}</b> <em>%</em></div><div><small>Vapeur d’eau</small><b>${f1(m.vap)}</b> <em>kg/h</em></div><div><small>Énergie spécifique</small><b>${f1(m.qH/m.hep*1000)}</b> <em>kWh/t produit</em></div><div><small>Énergie totale chauffage</small><b>${f1(m.qH)}</b> <em>kW</em></div></div>
+<div class="card" style="margin-top:18px"><h3>Bilans (modèle calibré DWSIM · NRTL)</h3><div class="tbl"><table><tr><th>Flux / bloc</th><th>Valeur</th><th>Unité</th></tr>${rows.map(x=>`<tr><td>${x[0]}</td><td>${f1(x[1])}</td><td>${x[2]}</td></tr>`).join("")}</table></div>
+<p class="note">Entrées : ${FIELDS.map(f=>f[1].split(" (")[0]+" = "+p[f[0]]).join(" · ")}. Le solide DWSIM est du ZnSO₄ anhydre ; le produit commercial est obtenu avec le facteur 287,56/161,44 = 1,78. Les écarts de bilan global sont hérités du scénario DWSIM nominal.</p></div>
+<div class="grid"><div class="card">${chart(yp,"Température de cristallisation (°C)","Rendement (%)","#4aa8ff",[p.Tc,m.Y],"Rendement vs température de cristallisation")}</div>
+<div class="card">${chart(vp,"Concentration cible (% massique ZnSO₄)","Vapeur évaporée (kg/h)","#ffb84a",[p.xc,m.vap],"Vapeur vs concentration cible")}</div>
+<div class="card">${chart(fp,"Débit de filtrat frais (kg/h)","ZnSO₄·7H₂O produit (kg/h)","#2ee6c5",[p.F,m.hep],"Production vs débit d’alimentation")}</div></div>
+<div class="row"><button class="btn" id="dpdf">⬇ Télécharger PDF</button><button class="btn" id="dcsv">⬇ Télécharger CSV</button><button class="btn g" data-go="input">Modifier les données</button><button class="btn g" data-go="hist">Historique</button><button class="btn g" data-go="home">← Accueil</button></div><p class="note" id="dmsg"></p>`;
+$("#dcsv").onclick=()=>save(r.t.replace(/[: ]/g,"-"),"csv");$("#dpdf").onclick=()=>save(r.t.replace(/[: ]/g,"-"),"pdf")}
+function csv(r){const{p,m}=r;return"\ufeffparametre;valeur;unite\n"+[["Debit filtrat frais",p.F,"kg/h"],["Teneur ZnSO4",p.w,"%"],["T alimentation",p.Tf,"C"],["T evaporation",p.Te,"C"],["T cristallisation",p.Tc,"C"],["Concentration cible",p.xc,"%"],["Debit apres melange",m.mix,"kg/h"],["Concentre",m.conc,"kg/h"],["Vapeur",m.vap,"kg/h"],["Cristaux ZnSO4 anhydre",m.cr,"kg/h"],["Produit ZnSO4.7H2O",m.hep,"kg/h"],["Liqueur mere",m.ml,"kg/h"],["Rendement",m.Y,"%"],["Puissance HEATER",m.qH,"kW"],["Puissance FLASH",m.qF,"kW"],["Puissance CRY-1",m.qC,"kW"]].map(a=>a[0]+";"+(+a[1]).toFixed(2).replace(".",",")+";"+a[2]).join("\n")}
+function pdf(r){const{p,m}=r;const L=["Simulation ZnSO4.7H2O - evaporation-cristallisation","Date : "+r.t,"Modele calibre sur DWSIM 10.2.16 (NRTL) - Brevet CN 112708777 B","","ENTREES"].concat(FIELDS.map(f=>"  "+f[1]+" : "+p[f[0]]),["","RESULTATS","  Debit apres melange : "+f1(m.mix)+" kg/h","  Concentre : "+f1(m.conc)+" kg/h","  Vapeur d'eau : "+f1(m.vap)+" kg/h","  Cristaux ZnSO4 anhydre : "+f1(m.cr)+" kg/h","  Produit ZnSO4.7H2O : "+f1(m.hep)+" kg/h","  Liqueur mere : "+f1(m.ml)+" kg/h","  Rendement de cristallisation : "+f1(m.Y)+" %","  HEATER : "+f1(m.qH)+" kW   FLASH : "+f1(m.qF)+" kW   CRY-1 : "+f1(m.qC)+" kW","","Projet : Machhoud Ilham, Eddahbi Mariem - Encadrante : Mme Hafsa Messaoudi"]);
+const esc=s=>s.replace(/[\\()]/g,"\\$&").replace(/[^\x00-\xff]/g,"");let c="BT /F1 12 Tf 50 790 Td 18 TL\n"+L.map(l=>"("+esc(l)+") Tj T*").join("\n")+"\nET";
+const o=["<</Type/Catalog/Pages 2 0 R>>","<</Type/Pages/Kids[3 0 R]/Count 1>>","<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents 5 0 R/Resources<</Font<</F1 4 0 R>>>>>>","<</Type/Font/Subtype/Type1/BaseFont/Helvetica/Encoding/WinAnsiEncoding>>","<</Length "+c.length+">>\nstream\n"+c+"\nendstream"];
+let s="%PDF-1.4\n",xr=[];o.forEach((b,i)=>{xr.push(s.length);s+=(i+1)+" 0 obj\n"+b+"\nendobj\n"});const x=s.length;s+="xref\n0 6\n0000000000 65535 f \n"+xr.map(n=>String(n).padStart(10,"0")+" 00000 n \n").join("")+"trailer<</Size 6/Root 1 0 R>>\nstartxref\n"+x+"\n%%EOF";
+return Uint8Array.from(s,ch=>ch.charCodeAt(0)&255)}
+function save(n,ext){const msg=$("#dmsg");try{const b=ext==="csv"?new Blob([csv(cur)],{type:"text/csv"}):new Blob([pdf(cur)],{type:"application/pdf"});const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="simulation-znso4-"+n+"."+ext;document.body.appendChild(a);a.click();a.remove();msg.textContent="Fichier généré.";}catch(e){msg.textContent="Échec du téléchargement."}}
+function hist(){try{return JSON.parse(localStorage.getItem("zn_h")||"[]")}catch(e){return[]}}
+function putH(h){try{localStorage.setItem("zn_h",JSON.stringify(h.slice(0,30)))}catch(e){}}
+let mem=[];function renderH(){const h=hist().length?hist():mem;$("#htab").innerHTML=h.length?`<table><tr><th>Date</th><th>Débit</th><th>Tcristal.</th><th>Conc.</th><th>ZnSO₄·7H₂O (kg/h)</th><th>Rendement</th><th></th></tr>${h.map((r,i)=>`<tr><td>${r.t}</td><td>${r.p.F}</td><td>${r.p.Tc}</td><td>${r.p.xc}</td><td>${f1(r.m.hep)}</td><td>${f1(r.m.Y)} %</td><td><button class="btn g" data-v="${i}">Voir</button></td></tr>`).join("")}</table>`:"Aucun calcul enregistré."}
+$("#htab").onclick=e=>{const i=e.target.dataset.v;if(i!=null){const h=hist().length?hist():mem;show(h[i]);go("res")}};
+$("#clr").onclick=()=>{mem=[];putH([]);renderH()};
+$("#calc").onclick=()=>{const p={};for(const f of FIELDS){let v=parseFloat($("#i_"+f[0]).value);if(isNaN(v))v=DEF[f[0]];p[f[0]]=Math.min(f[3],Math.max(f[2],v));$("#i_"+f[0]).value=p[f[0]]}
+const r={t:new Date().toLocaleString("fr-FR"),p,m:model(p)};mem.unshift(r);putH([r,...hist()]);show(r);go("res")};
+function go(p){$$(".pg").forEach(s=>s.classList.toggle("on",s.id===p));$$("nav button").forEach(b=>b.classList.toggle("on",b.dataset.p===p));if(p==="hist")renderH();scrollTo(0,0)}
+document.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g)go(g.dataset.go);const n=e.target.closest("nav button");if(n)go(n.dataset.p);const l=e.target.closest(".tabs button");if(l)lang(l.dataset.l)});
+const ZH={t:"一种由含锌废料回收硫酸锌的方法 (CN 112708777 B)",a:"江西睿锋环保有限公司 · 申请日 2020.12.23 · 授权公告日 2022.05.27",s:["备料：收集含锌废料，将锌含量控制在35%~40%，由计量系统定量投入浸出反应釜。","中性浸出：加入水、硫酸、外购废酸和步骤(6)的离心脱水母液；液固比4~4.5:1，温度70~75℃，终点pH 5.0~5.2，时间1~2h；压滤，滤饼进入酸浸工序。","置换除铜：加入锌粉进行置换反应，控制Cu²⁺<100mg/L时反应终止，压滤得到海绵铜。置换前pH 4.5，置换后pH 5.0~5.2，常温。","氧化除铁：加入氧化剂H₂O₂，用石灰调节pH至5.0~5.2；除铁前Fe²⁺ 500~1000mg/L，除铁后10mg/L；温度55~60℃；压滤得到铁渣。","置换除镉：加入锌粉，控制Cd²⁺<50mg/L时反应终止，压榨得到海绵镉。","蒸发结晶：于浓缩缸浓缩，温度110~130℃，控制波美度53~55°Bé；在冷却缸内生长结晶，控制终点温度28℃，析出七水硫酸锌晶体，离心分离得到七水硫酸锌产品，离心脱水母液返回中性浸出工序。"],n:"净化后液：锌含量120~150g/L，铜、镉、铁、铅含量均小于0.001g/L。外购废酸为LCD企业清洗废酸和/或PCB企业酸性蚀刻废液。全系统水重复利用率达96.3%。"};
+const FR={t:"Procédé de récupération de sulfate de zinc à partir de déchets zincifères (CN 112708777 B)",a:"Jiangxi Ruifeng Environmental Protection Co., Ltd. · dépôt le 23/12/2020 · délivrance le 27/05/2022",s:["Préparation des matières : collecter les déchets zincifères, ajuster la teneur en zinc entre 35 % et 40 %, les introduire en quantité dosée dans le réacteur de lixiviation.","Lixiviation neutre : eau, acide sulfurique, acide usé acheté et liqueur mère de l’étape (6) ; rapport liquide/solide 4–4,5:1, 70–75 °C, pH final 5,0–5,2, 1 à 2 h ; filtration, le gâteau passe à la lixiviation acide.","Cémentation du cuivre : poudre de zinc, arrêt lorsque Cu²⁺ < 100 mg/L, cuivre spongieux ; température ambiante, pH 4,5 avant et 5,0–5,2 après.","Élimination du fer par oxydation : H₂O₂ et chaux, pH 5,0–5,2 ; Fe²⁺ de 500–1000 mg/L à 10 mg/L ; 55–60 °C ; résidu ferrifère.","Cémentation du cadmium : poudre de zinc, arrêt lorsque Cd²⁺ < 50 mg/L, cadmium spongieux.","Évaporation-cristallisation : concentration à 110–130 °C jusqu’à 53–55 °Bé, croissance des cristaux en cuve de refroidissement, température finale 28 °C ; centrifugation : ZnSO₄·7H₂O ; la liqueur mère est recyclée à la lixiviation neutre."],n:"Solution purifiée : 120–150 g/L de Zn, moins de 0,001 g/L de Cu, Cd, Fe et Pb. L’acide usé provient d’entreprises LCD et/ou PCB. Le taux de réutilisation de l’eau atteint 96,3 %."};
+function lang(l){const d=l==="zh"?ZH:FR;$("#tzh").classList.toggle("on",l==="zh");$("#tfr").classList.toggle("on",l==="fr");$("#ptxt").innerHTML=`<h3>${d.t}</h3><p class="note">${d.a}</p><ol class="st">${d.s.map(x=>"<li>"+x+"</li>").join("")}</ol><div class="chips"><span>110–130 °C</span><span>53–55 °Bé</span><span>28 °C</span><span>120–150 g/L Zn</span></div><p class="note" style="margin-top:12px">${d.n}</p>`}
+lang("fr");
+(function(){const b=(x,y,w,t,c)=>`<rect x="${x}" y="${y}" width="${w}" height="40" rx="8" fill="${c||"#0f2a40"}" stroke="#78c8e6" stroke-opacity=".5"/><text x="${x+w/2}" y="${y+25}" text-anchor="middle" fill="#e6f3fa" font-size="12">${t}</text>`;const ar=(x1,y1,x2,y2)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#2ee6c5" stroke-width="2" marker-end="url(#a)"/>`;
+$("#flow").innerHTML=`<svg viewBox="0 0 900 190" style="min-width:760px;width:100%"><defs><marker id="a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4 0 8z" fill="#2ee6c5"/></marker></defs>${b(10,20,90,"Filtrat frais")}${b(130,20,80,"MIXER")}${b(240,20,90,"HEATER 130 °C")}${b(360,20,100,"FLASH (ELV)")}${b(500,20,120,"CRY-1 28 °C")}${b(650,20,110,"SPL-1")}${b(790,20,100,"Purge",'#2a1f12')}${b(360,110,100,"Vapeur d’eau","#12303a")}${b(500,110,120,"Cristaux ZnSO₄","#12403a")}${ar(100,40,130,40)}${ar(210,40,240,40)}${ar(330,40,360,40)}${ar(460,40,500,40)}${ar(620,40,650,40)}${ar(760,40,790,40)}${ar(410,60,410,110)}${ar(560,60,560,110)}<path d="M705 60V165H170V62" fill="none" stroke="#ffb84a" stroke-dasharray="5 4" stroke-width="2" marker-end="url(#a)"/><text x="440" y="180" fill="#ffb84a" font-size="12" text-anchor="middle">Recyclage de la liqueur mère (R-1)</text></svg>`})();
+fetch("docs/sulfate_zinc.dwxmz",{method:"HEAD"}).then(r=>{if(r.ok)$("#dwx").hidden=false}).catch(()=>{});
+</script></body></html>
