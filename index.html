@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Jumeau Numérique — EC-2026-G10 Sulfate de zinc</title>
+<style>
+:root{--bd:#e2e8f0;--tx:#0f172a;--mu:#64748b;--ac:#1d4ed8;--bad:#dc2626;--card:rgba(255,255,255,.88)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#f8fafc;color:var(--tx);font:13px/1.4 "Segoe UI",system-ui,sans-serif}
+canvas{display:block}.mono{font-family:ui-monospace,"SF Mono",Consolas,monospace;font-variant-numeric:tabular-nums}
+.box{background:var(--card);backdrop-filter:blur(8px);border:1px solid var(--bd);border-radius:8px;box-shadow:0 2px 10px rgba(15,23,42,.06)}
+#top{position:absolute;left:12px;right:12px;top:10px;height:44px;display:flex;align-items:center;gap:8px;padding:0 12px}
+#top h1{font-size:14px;margin:0 auto 0 0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#top h1 small{color:var(--mu);font-weight:400;margin-left:8px}
+button{font:inherit;border:1px solid var(--bd);background:#fff;color:var(--tx);border-radius:6px;padding:5px 10px;cursor:pointer}
+button:hover{border-color:#94a3b8}button.on{background:var(--ac);border-color:var(--ac);color:#fff}button:focus-visible{outline:2px solid var(--ac);outline-offset:1px}
+#left{position:absolute;left:12px;top:62px;width:330px;max-height:calc(100% - 170px);overflow:auto;padding:0}
+#left.c .body{display:none}#left .hd{display:flex;align-items:center;padding:6px 8px;gap:4px}
+.tab{border:0;background:none;padding:6px 10px;border-bottom:2px solid transparent;border-radius:0;color:var(--mu)}.tab.on{background:none;color:var(--tx);border-bottom-color:var(--ac)}
+.body{padding:4px 14px 14px}.sl{margin:12px 0}.sl label{display:flex;justify-content:space-between;color:var(--mu);margin-bottom:2px}.sl b{color:var(--tx)}
+input[type=range]{width:100%;accent-color:var(--ac)}
+table{width:100%;border-collapse:collapse;font-size:12px}th{font-weight:600;color:var(--mu);text-align:right;padding:4px 3px;border-bottom:1px solid var(--bd)}th:first-child,td:first-child{text-align:left}
+td{padding:5px 3px;text-align:right;border-bottom:1px solid #f1f5f9}td.d{color:var(--ac)}
+#card{position:absolute;right:12px;top:62px;width:290px;padding:14px;display:none}#card h2{margin:0;font-size:15px}
+#card .tag{display:inline-block;background:#eff6ff;color:var(--ac);border-radius:4px;padding:1px 6px;margin:6px 0;font-weight:600}
+#card dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:8px 0}#card dt{color:var(--mu)}#card dd{margin:0;text-align:right}
+#card .x{position:absolute;right:8px;top:8px;border:0;background:none;font-size:16px}
+#card h3{font-size:12px;color:var(--mu);margin:10px 0 3px;font-weight:600}
+#bot{position:absolute;left:12px;right:12px;bottom:10px;display:flex;gap:12px;align-items:stretch;flex-wrap:wrap;padding:8px 12px}
+.k{min-width:130px}.k span{color:var(--mu);display:block;font-size:11px}.k b{font-size:20px;font-weight:600}.k i{font-style:normal;color:var(--mu);font-size:11px;margin-left:3px}
+#leg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-left:auto;align-self:center;max-width:520px;font-size:11px;color:var(--mu)}#leg span::before{content:"";display:inline-block;width:14px;height:4px;border-radius:2px;background:var(--c);margin-right:5px;vertical-align:middle}
+#alert{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:#fef2f2;border:1px solid #fca5a5;color:#991b1b;padding:9px 16px;border-radius:8px;display:none;font-weight:600;max-width:520px;text-align:center;animation:p 1.2s infinite}
+@keyframes p{50%{box-shadow:0 0 0 6px rgba(220,38,38,.18)}}
+.lb{position:absolute;pointer-events:none;background:#fff;border:1px solid #94a3b8;border-radius:4px;padding:2px 7px;font-weight:600;font-size:11px;transform:translate(-50%,-100%);white-space:nowrap;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+@media(max-width:900px){#left{width:260px}#card{width:240px;top:auto;bottom:150px}#leg{margin:0}}
+@media(prefers-reduced-motion:reduce){#alert{animation:none}}
+#top{height:48px;background:#fff}#top h1{display:flex;align-items:center;gap:10px;font-size:14.5px;letter-spacing:-.01em}
+.dot{width:8px;height:8px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 3px #dcfce7;flex:none}
+#top small{margin:0;padding:2px 8px;border:1px solid var(--bd);border-radius:5px;background:#f8fafc;font:500 11px ui-monospace,Consolas,monospace;color:#475569}
+body{font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif}
+button{height:30px;font-weight:500;color:#334155;transition:background .15s,border-color .15s}button.on{color:#fff}
+.box{background:rgba(255,255,255,.94);border-radius:10px;box-shadow:0 1px 2px rgba(15,23,42,.06),0 8px 24px rgba(15,23,42,.07)}
+.sec{margin:12px 0 0;font-size:11px;font-weight:600;color:#64748b;letter-spacing:.03em}
+.sl label{font-weight:500;color:#334155}.sl b{background:#f1f5f9;border-radius:4px;padding:1px 7px}.rg{display:flex;justify-content:space-between;color:#94a3b8;font-size:10px}
+input[type=range]{-webkit-appearance:none;appearance:none;height:4px;background:#e2e8f0;border-radius:2px;margin:9px 0 3px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:#fff;border:2px solid var(--ac);box-shadow:0 1px 3px rgba(0,0,0,.25);cursor:pointer}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--ac)}
+.k{border-left:3px solid var(--ac);padding-left:10px}.k:nth-child(2){border-color:#16a34a}.k:nth-child(3){border-color:#0ea5e9}.k:nth-child(4){border-color:#e11d48}
+.k span{font-weight:500}.k b{font-size:22px;letter-spacing:-.02em}tr:hover td{background:#f8fafc}#card .big{font-size:22px;font-weight:600;letter-spacing:-.02em}
+.box{z-index:5}.lb{z-index:1}#alert{z-index:6}#left{width:390px}td{white-space:nowrap}td:first-child{white-space:normal;min-width:92px}</style></head><body>
+<div id="top" class="box"><h1><span class="dot"></span>Jumeau numérique · Sulfate de zinc heptahydraté<small>EC-2026-G10-Sulfate-Zinc</small></h1>
+<button id="bx">Mode Coupe / X-Ray</button><button id="bl" class="on">Étiquettes 3D</button><button id="bt">Visite auto</button><button id="br">Vue initiale</button><button id="be">Export CSV</button></div>
+<div id="alert">Alerte T_crist ≥ 39 °C : risque de transition vers l’hexahydrate ZnSO₄·6H₂O et perte de la spécification commerciale</div>
+<div id="left" class="box"><div class="hd"><button class="tab on" data-t="p">Paramètres</button><button class="tab" data-t="v">DWSIM vs Python</button><button id="col" style="margin-left:auto" title="Réduire">▾</button></div>
+<div class="body"><div id="tp"></div><div id="tv" style="display:none"></div></div></div>
+<div id="card" class="box"></div>
+<div id="bot" class="box"><div class="k"><span>Production ZnSO₄·7H₂O</span><b class="mono" id="k1"></b><i>kg/h</i></div><div class="k"><span>Rendement</span><b class="mono" id="k2"></b><i>%</i></div><div class="k"><span>Vapeur évaporée</span><b class="mono" id="k3"></b><i>kg/h</i></div><div class="k"><span>Purge</span><b class="mono" id="k4"></b><i>kg/h</i></div><div id="leg"></div></div>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+"use strict";
+/* ============ 1. MODÈLE ALGÉBRIQUE (calibré sur le point nominal Python) ============ */
+const NOM={F:1000,Te:80,Tc:35,rr:90.75};let P={...NOM};
+const E0=724.10/1124.99,C0=263.16/400.89,KH=468.75/263.16,S0=1124.99; // fraction évaporée, fraction cristallisée, facteur hydrate (≈1,78)
+function calc(){const{F,Te,Tc}=P,r=P.rr/100;
+ const e=E0+.0042*(Te-80),c=Math.min(.95,Math.max(.2,C0+.0065*(35-Tc)));
+ const S=F/(1-r*(1-e)*(1-c)),vap=S*e,conc=S-vap,anh=conc*c,ML=conc-anh,R=r*ML,pur=ML-R,prod=anh*KH;
+ return{F,S,vap,conc,anh,ML,R,pur,prod,y:prod/(F*.542535)*100,Q4:109.99*S/S0*(Te-25)/55,Q3:-46.66*S/S0*Te/80,Qc:-88.99*conc/400.89*(Te-Tc)/45,Qk:-vap*2257/3600,Tm:(F*25+R*Tc)/S};}
+let m=calc();
+const flows=()=>({1:m.F,11:m.S,14:m.S,13:m.vap,18:m.vap,15:m.conc,16:m.conc,17:m.prod,8:m.ML,9:m.pur,10:m.R,12:m.R});
+const fmt=(v,d=2)=>v.toLocaleString("fr-FR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const $=s=>document.querySelector(s);
+/* ============ 2. SCÈNE, ENVIRONNEMENT PBR ============ */
+const ren=new THREE.WebGLRenderer({antialias:true});ren.setPixelRatio(Math.min(devicePixelRatio,2));ren.setSize(innerWidth,innerHeight);
+ren.shadowMap.enabled=true;ren.shadowMap.type=THREE.PCFSoftShadowMap;ren.outputEncoding=THREE.sRGBEncoding;ren.toneMapping=THREE.ACESFilmicToneMapping;ren.toneMappingExposure=.95;
+document.body.prepend(ren.domElement);
+const sc=new THREE.Scene();sc.background=new THREE.Color(0xf8fafc);
+const cam=new THREE.PerspectiveCamera(40,innerWidth/innerHeight,.1,300);
+const HOME={p:new THREE.Vector3(13,8.5,23),t:new THREE.Vector3(0,1.6,0)};cam.position.copy(HOME.p);const vo=()=>cam.setViewOffset(innerWidth,innerHeight,innerWidth>1100?-130:0,8,innerWidth,innerHeight);vo();
+const ctl=new THREE.OrbitControls(cam,ren.domElement);ctl.target.copy(HOME.t);ctl.enableDamping=true;ctl.maxPolarAngle=Math.PI*.49;ctl.minDistance=3;ctl.maxDistance=70;
+(function env(){const pm=new THREE.PMREMGenerator(ren),es=new THREE.Scene();
+ es.add(new THREE.Mesh(new THREE.SphereGeometry(60,32,16),new THREE.MeshBasicMaterial({color:0x7d8898,side:THREE.BackSide})));
+ const bx=(x,y,z,w,h,d,i)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshBasicMaterial({color:new THREE.Color(i,i,i)}));o.position.set(x,y,z);es.add(o)};
+ bx(0,45,0,45,1,45,4);bx(-45,18,0,1,22,45,2.6);bx(45,18,10,1,22,30,3);bx(0,12,-45,60,22,1,1.6);bx(0,-30,0,120,1,120,.12);
+ sc.environment=pm.fromScene(es).texture;pm.dispose()})();
+sc.add(new THREE.HemisphereLight(0xffffff,0x94a3b8,.3));
+const sun=new THREE.DirectionalLight(0xffffff,1.15);sun.position.set(14,28,16);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);
+Object.assign(sun.shadow.camera,{left:-30,right:30,top:30,bottom:-30,near:1,far:80});sun.shadow.bias=-.0004;sun.shadow.radius=4;sc.add(sun);
+/* matériaux */
+const M=(o)=>new THREE.MeshStandardMaterial(o);
+const steel=M({color:0xaeb7c4,metalness:.85,roughness:.25}),shS=M({color:0xaeb7c4,metalness:.85,roughness:.25,side:2}),shI=M({color:0xd4d8de,metalness:.55,roughness:.65,side:2}),
+ cu=M({color:0xb87333,metalness:1,roughness:.22}),dark=M({color:0x374151,metalness:.5,roughness:.5}),motorM=M({color:0x1e40af,metalness:.55,roughness:.38}),
+ liq=M({color:0x38bdf8,transparent:true,opacity:.5,roughness:.1}),wheel=M({color:0xb91c1c,roughness:.5}),
+ glass=new THREE.MeshPhysicalMaterial({color:0xdbeafe,metalness:0,roughness:.04,transmission:.85,thickness:.1,ior:1.45,transparent:true,opacity:.55,side:2}),
+ pipeM=M({color:0xcbd5e1,metalness:.3,roughness:.3,transparent:true,opacity:.38,depthWrite:false});
+/* ============ 3. OUTILS GÉOMÉTRIQUES ============ */
+const PI=Math.PI,V3=(x,y,z)=>new THREE.Vector3(x,y,z);
+const cyl=(r,h,s=32,open=false,ts=0,tl=PI*2)=>new THREE.CylinderGeometry(r,r,h,s,1,open,ts,tl);
+function mk(p,g,mat,x=0,y=0,z=0,rx=0,rz=0){const o=new THREE.Mesh(g,mat);o.position.set(x,y,z);o.rotation.x=rx;o.rotation.z=rz;o.castShadow=o.receiveShadow=true;p.add(o);return o}
+function fl(g,Rd,pos,ax,n=10){const s=new THREE.Group();s.position.set(...pos);if(ax=="x")s.rotation.z=PI/2;if(ax=="z")s.rotation.x=PI/2;
+ mk(s,cyl(Rd,.06,28),steel);for(let i=0;i<n;i++){const a=i/n*PI*2;mk(s,cyl(.02,.11,6),dark,Math.cos(a)*Rd*.85,0,Math.sin(a)*Rd*.85)}g.add(s)}
+function stub(g,x,y,z,ax,dir,len,r=.1){const o={x:0,y:0,z:0};o[ax]=dir*len/2;mk(g,cyl(r,len,12),steel,x+o.x,y+o.y,z+o.z,ax=="z"?PI/2:0,ax=="x"?PI/2:0);o[ax]=dir*len;fl(g,.2,[x+o.x,y+o.y,z+o.z],ax,6)}
+function head(g,r,x,y,z,rx=0,rz=0){const pts=[];for(let i=0;i<=10;i++){const a=i/10*PI/2;pts.push(new THREE.Vector2(r*Math.cos(a),.3*r*Math.sin(a)))}mk(g,new THREE.LatheGeometry(pts,40),shS,x,y,z,rx,rz)}
+function legs(g,r,y0){[[1,1],[1,-1],[-1,1],[-1,-1]].forEach(([a,b])=>{mk(g,cyl(.06,y0+.2,10),dark,a*r*.72,(y0+.2)/2-.1,b*r*.72);mk(g,new THREE.BoxGeometry(.3,.04,.3),dark,a*r*.72,.02,b*r*.72)})}
+function vessel(g,r,y0,h,shell=true){if(shell)mk(g,cyl(r,h,40,true),shS,0,y0+h/2,0);head(g,r,0,y0+h);head(g,r,0,y0,0,PI);fl(g,r*1.12,[0,y0+.1,0],"y",16);fl(g,r*1.12,[0,y0+h-.1,0],"y",16);[.33,.68].forEach(k=>mk(g,new THREE.TorusGeometry(r+.006,.012,6,56),dark,0,y0+h*k,0,PI/2));legs(g,r,y0)}
+function motor(g,x,y,z,ax,len=1.2,r=.4){const o=new THREE.Group();o.position.set(x,y,z);if(ax=="x")o.rotation.z=PI/2;mk(o,cyl(r,len,24),motorM,0,len/2,0);
+ for(let i=0;i<7;i++)mk(o,new THREE.TorusGeometry(r+.01,.02,6,24),motorM,0,.15+i*(len-.25)/6,0,PI/2);mk(o,new THREE.BoxGeometry(.3,.2,.3),dark,r+.1,len*.6,0);g.add(o)}
+const shells=[shS,shI];
+/* ============ 4. ÉQUIPEMENTS ============ */
+const eqs=[],spin=[];let crystal=null,ring=null,ringM=null,flashLiq=null;
+function reg(id,tag,name,pos,focus,top,role,io,g){g.position.set(...pos);g.userData.eq=id;sc.add(g);eqs.push({id,tag,name,g,focus:V3(...focus),top:V3(...top),role,io})}
+function bMixer(){const g=new THREE.Group();vessel(g,.9,.8,2.6);
+ stub(g,-.9,3,0,"x",-1,.3);stub(g,0,3,.9,"z",1,.3);stub(g,.9,1.2,0,"x",1,.3);
+ mk(g,cyl(.9,.06,40),steel,0,3.4,0);mk(g,cyl(.45,.4,24),motorM,0,3.8,0);motor(g,0,4.0,0,"y",.9,.35);
+ const ag=new THREE.Group();ag.position.y=0;mk(ag,cyl(.04,3.6,10),steel,0,2.9,0);
+ [1.4,2.3].forEach(y=>{for(let i=0;i<3;i++){const b=mk(ag,new THREE.BoxGeometry(.55,.04,.14),steel,0,y,0);b.rotation.y=i*PI*2/3;b.rotation.z=.4;b.position.set(Math.cos(i*PI*2/3)*.3,y,-Math.sin(i*PI*2/3)*.3)}});g.add(ag);spin.push({o:ag,v:3});
+ for(let i=0;i<4;i++){const a=i*PI/2+PI/4;mk(g,new THREE.BoxGeometry(.06,2.2,.12),steel,Math.cos(a)*.82,2.1,Math.sin(a)*.82).rotation.y=-a}
+ reg("mixer","M-1","MIXER",[-13,0,0],[-13,2.2,0],[-13,5.3,0],"Mélange le filtrat frais (flux 1) et le recyclage (flux 12) avant chauffage → flux 11.",[["Entrées",[1,12]],["Sortie",[11]]],g)}
+function bHeater(){const g=new THREE.Group(),y=1.8;mk(g,cyl(.6,4,36),shI,0,y,0,0,PI/2);
+ for(let i=0;i<5;i++)mk(g,new THREE.TorusGeometry(.61,.015,6,36),steel,-1.6+i*.8,y,0,0,0).rotation.y=PI/2;
+ [-1,1].forEach(s=>{mk(g,cyl(.65,.5,32),shS,s*2.25,y,0,0,PI/2);head(g,.65,s*2.5,y,0,0,-s*PI/2);fl(g,.8,[s*2,y,0],"x",14);mk(g,new THREE.BoxGeometry(.5,.5,.3),dark,s*1.2,.45,0)});
+ const rows=[[0,0]];for(let i=0;i<6;i++)rows.push([Math.cos(i*PI/3)*.2,Math.sin(i*PI/3)*.2]);for(let i=0;i<12;i++)rows.push([Math.cos(i*PI/6)*.38,Math.sin(i*PI/6)*.38]);
+ rows.forEach(([a,b])=>mk(g,cyl(.035,4.5,8),cu,0,y+a,b,0,PI/2));
+ stub(g,-2.5,y,0,"x",-1,.3);stub(g,2.5,y,0,"x",1,.3);stub(g,-.8,y+.6,0,"y",1,.35,.08);stub(g,.8,y-.6,0,"y",-1,.3,.08);
+ reg("heater","E4","HEATER",[-7,0,0],[-7,1.8,0],[-7,3.3,0],"Échangeur tubulaire : porte la liqueur mélangée à T_evap avant détente dans le flash.",[["Entrée",[11]],["Sortie",[14]]],g)}
+function bFlash(){const g=new THREE.Group();vessel(g,.8,1,3);stub(g,-.8,2.4,0,"x",-1,.3);stub(g,0,4.24,0,"y",1,.3);stub(g,0,.76,0,"y",-1,.25);
+ flashLiq=mk(g,cyl(.76,1,32),liq,0,1.5,0);
+ mk(g,cyl(.05,.5,8),steel,.85,3.4,0,0,PI/2);mk(g,cyl(.14,.05,16),steel,1.1,3.4,0,0,PI/2);
+ reg("flash","E3","FLASH SEPARATOR",[-1,0,0],[-1,2.6,0],[-1,5,0],"Séparateur vertical pressurisé : détente flash, vapeur d’eau en tête, concentré en pied.",[["Entrée",[14]],["Vapeur",[13]],["Concentré",[15]]],g)}
+function bCond(){const g=new THREE.Group(),y=2.2;mk(g,cyl(.7,4,36),shS,0,y,0,0,PI/2);
+ [-1,1].forEach(s=>{head(g,.7,s*2,y,0,0,-s*PI/2);fl(g,.85,[s*1.95,y,0],"x",14);mk(g,new THREE.BoxGeometry(.4,.5,.3),dark,s*1.3,.6,0)});
+ for(let i=0;i<14;i++){const a=i/14*PI*2;mk(g,cyl(.04,4,8),cu,0,y+Math.cos(a)*.4,Math.sin(a)*.4,0,PI/2)}[[0,0],[.15,.15]].forEach(([a,b])=>mk(g,cyl(.04,4,8),cu,0,y+a,b,0,PI/2));
+ stub(g,-1,y+.7,0,"y",1,.3);stub(g,1,y-.7,0,"y",-1,.3);stub(g,-1.6,y-.7,.2,"y",-1,.35,.08);stub(g,1.6,y+.7,.2,"y",1,.35,.08);
+ reg("cond","CL-1","CONDENSER",[0,0,-7],[0,2.2,-7],[0,3.9,-7],"Condenseur à faisceau tubulaire cuivre : condense la vapeur d’eau du flash (flux 13 → condensat 18).",[["Entrée",[13]],["Condensat",[18]]],g)}
+function bCry(){const g=new THREE.Group(),r=1.3,gap=1.7;vessel(g,r,.8,4.2,false);
+ mk(g,cyl(r,.6,40,true),shS,0,1.1,0);mk(g,cyl(r,.6,40,true),shS,0,4.7,0);
+ mk(g,cyl(r,3.4,40,true,gap/2,PI*2-gap),shS,0,2.9,0);mk(g,cyl(r+.01,3.4,40,true,-gap/2,gap),glass,0,2.9,0).castShadow=false;
+ [-1,1].forEach(s=>mk(g,new THREE.BoxGeometry(.1,3.5,.12),steel,Math.sin(s*gap/2)*(r+.02),2.9,Math.cos(gap/2)*(r+.02)).rotation.y=s*gap/2);
+ mk(g,cyl(1.22,3.3,32),liq,0,2.9,0);mk(g,cyl(.55,2.4,28,true),steel,0,3.2,0).material=M({color:0xe2e8f0,metalness:.8,roughness:.3,side:2});
+ [[.82,7],[1.02,7]].forEach(([rc,t],k)=>{const pts=[];for(let i=0;i<=t*24;i++){const a=i/24*PI*2+k;pts.push(V3(Math.cos(a)*rc,1.5+i/(t*24)*2.6,Math.sin(a)*rc))}mk(g,new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),t*24,.035,6),cu)});
+ const ag=new THREE.Group();mk(ag,cyl(.05,4.6,10),steel,0,3.4,0);for(let i=0;i<3;i++){const b=mk(ag,new THREE.BoxGeometry(.9,.04,.2),steel,0,1.9,0);b.rotation.y=i*PI*2/3;b.rotation.z=.35}g.add(ag);spin.push({o:ag,v:2});
+ mk(g,cyl(.5,.5,24),motorM,0,5.65,0);motor(g,0,5.8,0,"y",.9,.38);
+ stub(g,-r,1.5,0,"x",-1,.3);stub(g,r,1,0,"x",1,.3);
+ ringM=M({color:0x22c55e,emissive:0x22c55e,emissiveIntensity:.8,roughness:.3});ring=mk(g,new THREE.TorusGeometry(r+.05,.04,10,60),ringM,0,.95,0,PI/2);
+ const N=380,im=new THREE.InstancedMesh(new THREE.OctahedronGeometry(1,0),M({color:0xeef7ff,roughness:.15,metalness:.1}),N);im.userData.np=1;g.add(im);
+ crystal={im,N,d:Array.from({length:N},()=>({a:Math.random()*PI*2,r:.6+Math.random()*.55,y:1.3+Math.random()*2.9,s:.04+Math.random()*.05,v:.2+Math.random()*.3}))};
+ reg("cry","CRY-1","CRYSTALLIZER",[6,0,0],[6,2.9,0],[6,6.6,0],"Cristalliseur à tube de guidage : refroidissement par double serpentin, germination et croissance de ZnSO₄·7H₂O.",[["Entrée",[15]],["Sortie bouillie",[16]]],g)}
+function bSpl(){const g=new THREE.Group(),y=1.9;mk(g,cyl(.7,3,36),shS,-.5,y,0,0,PI/2);mk(g,new THREE.CylinderGeometry(.3,.7,1,36),shS,1.5,y,0,0,-PI/2);
+ mk(g,cyl(.5,1.6,28),motorM,2.8,y,0,0,PI/2);for(let i=0;i<6;i++)mk(g,new THREE.TorusGeometry(.51,.02,6,24),motorM,2.2+i*.25,y,0).rotation.y=PI/2;
+ fl(g,.85,[-2,y,0],"x",14);fl(g,.85,[1,y,0],"x",14);[-1.5,.5].forEach(x=>{mk(g,new THREE.BoxGeometry(.3,1.2,1.4),dark,x,.65,0);});
+ mk(g,new THREE.CylinderGeometry(.45,.15,.5,20),shS,1.5,1.0,0);stub(g,-2,y,0,"x",-1,.3);stub(g,1.5,.75,0,"y",-1,.2);stub(g,-.5,y,.7,"z",1,.3);
+ mk(g,new THREE.BoxGeometry(.6,.6,.6),steel,-.5,y,3.5);mk(g,cyl(.1,.5,10),wheel,-.5,y+.5,3.5);
+ reg("spl","SPL-1","SEPARATOR / SPLITTER",[13,0,0],[13,1.9,1.5],[13,3.4,0],"Centrifuge solide-liquide + diviseur : cristaux commerciaux, purge (9,25 %) et recyclage (90,75 %) de la liqueur mère.",[["Entrée",[16]],["Cristaux",[17]],["Liqueur mère",[8]],["Purge",[9]],["Recyclage",[10]]],g)}
+function bPump(){const g=new THREE.Group(),y=.9;mk(g,cyl(.55,.4,36),shS,0,y,0,0,PI/2);mk(g,new THREE.TorusGeometry(.55,.12,12,36,PI*1.7),shS,0,y,0,0,0).rotation.y=PI/2;
+ mk(g,new THREE.CylinderGeometry(.2,.35,.6,20),shS,.5,y,0,0,PI/2);fl(g,.3,[.8,y,0],"x",8);mk(g,cyl(.2,.4,16),steel,0,1.6,0);
+ mk(g,cyl(.18,.5,16),steel,-.45,y,0,0,PI/2);mk(g,new THREE.BoxGeometry(.6,.6,.5),dark,-.55,y,0).material=M({color:0x64748b,transparent:true,opacity:.7});
+ mk(g,cyl(.45,2,28),motorM,-1.8,y,0,0,PI/2);for(let i=0;i<9;i++)mk(g,new THREE.TorusGeometry(.46,.02,6,24),motorM,-.95-i*.2,y,0).rotation.y=PI/2;
+ mk(g,new THREE.BoxGeometry(3.6,.12,1.1),dark,-1.3,.08,0);mk(g,new THREE.BoxGeometry(.3,.3,.3),dark,-2.9,y+.5,0);
+ stub(g,0,y+.55,0,"y",1,.3);
+ reg("pump","R-1","RECYCLE PUMP",[-3.4,0,7],[-5,1,7],[-5,2.4,7],"Pompe centrifuge (volute, accouplement, moteur à ailettes) : renvoie la liqueur mère recyclée (flux 10 → 12) vers le mixer.",[["Aspiration",[10]],["Refoulement",[12]]],g)}
+[bMixer,bHeater,bFlash,bCond,bCry,bSpl,bPump].forEach(f=>f());
+function gauge(g,r,a,y){const s=new THREE.Group();s.position.set(Math.sin(a)*r,y,Math.cos(a)*r);s.rotation.y=a;
+ mk(s,cyl(.03,.22,8),steel,0,0,.11,PI/2);mk(s,cyl(.12,.05,24),steel,0,0,.24,PI/2);mk(s,cyl(.098,.02,24),M({color:0xffffff,roughness:.4}),0,0,.27,PI/2);
+ mk(s,new THREE.BoxGeometry(.012,.07,.006),M({color:0xdc2626}),0,.025,.285).rotation.z=-.7;g.add(s)}
+function manway(g,r,a,y){const s=new THREE.Group();s.position.set(Math.sin(a)*r,y,Math.cos(a)*r);s.rotation.y=a;
+ mk(s,cyl(.24,.25,24),steel,0,0,.12,PI/2);fl(s,.33,[0,0,.26],"z",12);mk(s,cyl(.3,.05,24),steel,0,0,.32,PI/2);mk(s,new THREE.BoxGeometry(.3,.04,.04),dark,0,0,.37);mk(s,new THREE.BoxGeometry(.04,.04,.32),dark,.34,0,.2);g.add(s)}
+const EQ=id=>eqs.find(e=>e.id==id).g;let gg=EQ("mixer");gauge(gg,.9,-PI*.75,2.6);manway(gg,.9,PI*.8,2.1);
+gg=EQ("flash");mk(gg,cyl(.86,2.3,36,true),shI,0,2.5,0);[1.5,2.5,3.5].forEach(y=>mk(gg,new THREE.TorusGeometry(.865,.015,6,40),steel,0,y,0,PI/2));gauge(gg,.87,PI*.35,3.5);manway(gg,.87,PI*.8,2.2);
+mk(gg,cyl(.04,1.6,10),glass,1.1,2.1,0);mk(gg,cyl(.024,.8,8),liq,1.1,1.7,0);[1.3,2.9].forEach(y=>{mk(gg,new THREE.BoxGeometry(.12,.1,.12),steel,1.1,y,0);mk(gg,cyl(.03,.3,8),steel,.95,y,0,0,PI/2)});
+gg=EQ("cry");gauge(gg,1.3,-PI*.8,1.1);manway(gg,1.3,PI*.8,4.7);mk(gg,new THREE.BoxGeometry(1.6,.05,1.6),dark,1.9,4.9,1.9);
+[[1.1,1.1],[2.7,1.1],[1.1,2.7],[2.7,2.7]].forEach(([x,z])=>{mk(gg,cyl(.025,1,6),steel,x,5.4,z);mk(gg,new THREE.BoxGeometry(.03,.03,1.6),steel,x,5.9,1.9).position.set(x,5.9,1.9)});
+[1.1,2.7].forEach(z=>mk(gg,new THREE.BoxGeometry(1.6,.03,.03),steel,1.9,5.9,z));[[2.7,1.1],[1.1,2.7],[2.7,2.7]].forEach(([x,z])=>mk(gg,cyl(.04,4.9,8),dark,x,2.45,z));
+[2.1,2.6].forEach(x=>mk(gg,cyl(.02,4.9,6),steel,x,2.45,2.85));for(let y=.3;y<4.8;y+=.3)mk(gg,cyl(.012,.5,5),steel,2.35,y,2.85,0,PI/2);
+/* skid + sol CAO */
+(function skid(){const gp=new THREE.Mesh(new THREE.PlaneGeometry(200,200),new THREE.ShadowMaterial({opacity:.16}));gp.rotation.x=-PI/2;gp.position.y=-.6;gp.receiveShadow=true;sc.add(gp);
+ const gr=new THREE.GridHelper(120,120,0xcbd5e1,0xe2e8f0);gr.position.y=-.59;sc.add(gr);
+ const gt=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d");x.fillStyle="#434c5a";x.fillRect(0,0,64,64);x.strokeStyle="#2c333d";x.lineWidth=4;for(let i=0;i<64;i+=16){x.beginPath();x.moveTo(i,0);x.lineTo(i,64);x.moveTo(0,i);x.lineTo(64,i);x.stroke()}
+ const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(76,40);t.encoding=THREE.sRGBEncoding;t.anisotropy=8;return t})();
+ const deck=mk(sc,new THREE.BoxGeometry(38,.08,20),M({color:0xffffff,map:gt,metalness:.3,roughness:.6}),-1,-.04,0);
+ for(let x=-20;x<=18;x+=4)mk(sc,new THREE.BoxGeometry(.22,.32,19.6),dark,x,-.24,0);
+ [-9.8,9.8].forEach(z=>{mk(sc,new THREE.BoxGeometry(38,.32,.26),dark,-1,-.24,z);[-20,-8,4,18].forEach(x=>mk(sc,new THREE.BoxGeometry(.24,.6,.24),dark,x,-.3,z))})})();
+/* ============ 5. TUYAUTERIE & PARTICULES ============ */
+const COL={fr:"#16a34a",hot:"#f97316",vap:"#0ea5e9",con:"#1d4ed8",sl:"#a16207",rec:"#9333ea",pur:"#e11d48"};
+const pipes=[];
+function mkPath(pts){const V=pts.map(p=>V3(...p)),path=new THREE.CurvePath();let cur=V[0].clone();
+ for(let i=1;i<V.length-1;i++){const p=V[i],d1=p.clone().sub(V[i-1]),d2=V[i+1].clone().sub(p),rc=Math.min(.35,d1.length()/2.2,d2.length()/2.2);d1.normalize();d2.normalize();
+  const a=p.clone().addScaledVector(d1,-rc),b=p.clone().addScaledVector(d2,rc);path.add(new THREE.LineCurve3(cur,a));path.add(new THREE.QuadraticBezierCurve3(a,p,b));cur=b}
+ path.add(new THREE.LineCurve3(cur,V[V.length-1]));return path}
+function flag(id,p){const c=document.createElement("canvas");c.width=c.height=96;const x=c.getContext("2d");x.fillStyle="#fff";x.strokeStyle="#0f172a";x.lineWidth=6;x.beginPath();x.arc(48,48,40,0,7);x.fill();x.stroke();
+ x.fillStyle="#0f172a";x.font="600 40px Segoe UI,Arial";x.textAlign="center";x.textBaseline="middle";x.fillText(id,48,52);const t=new THREE.CanvasTexture(c);t.encoding=THREE.sRGBEncoding;
+ const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthWrite:false}));s.position.set(p.x,p.y+.62,p.z);s.scale.set(.6,.6,1);sc.add(s)}
+function pipe(id,name,col,pts){const path=mkPath(pts),L=path.getLength(),c=new THREE.Color(col);
+ const tube=new THREE.Mesh(new THREE.TubeGeometry(path,Math.ceil(L*6),.09,12),M({color:c.clone().lerp(new THREE.Color(0xffffff),.12),metalness:.35,roughness:.3}));tube.castShadow=true;sc.add(tube);
+ const sp=path.getSpacedPoints(400),N=Math.max(6,Math.round(L*1.1));
+ const im=new THREE.InstancedMesh(new THREE.TorusGeometry(.107,.03,8,18),M({color:c.clone().multiplyScalar(.45),emissive:c,emissiveIntensity:.18,roughness:.35,metalness:.2}),N);im.userData.np=1;sc.add(im);
+ const q=new THREE.Quaternion();[[0,1],[pts.length-1,pts.length-2]].forEach(([a,b])=>{const A=V3(...pts[a]),d=A.clone().sub(V3(...pts[b])).normalize().negate();
+  const g=new THREE.Group();g.position.copy(A);g.quaternion.setFromUnitVectors(V3(0,1,0),d.clone().negate());fl(g,.19,[0,0,0],"y",6);sc.add(g)});
+ let bi=0,bl=0;for(let i=0;i<pts.length-1;i++){const l=V3(...pts[i]).distanceTo(V3(...pts[i+1]));if(l>bl){bl=l;bi=i}}
+ if(bl>2.2){const A=V3(...pts[bi]),B=V3(...pts[bi+1]),d=B.clone().sub(A).normalize(),v=new THREE.Group();v.position.copy(A.clone().add(B).multiplyScalar(.5));v.quaternion.setFromUnitVectors(V3(0,1,0),d);
+  mk(v,cyl(.16,.5,16),steel);mk(v,new THREE.SphereGeometry(.2,14,10),steel);mk(v,cyl(.04,.4,8),dark,.3,0,0,0,PI/2);mk(v,new THREE.TorusGeometry(.14,.025,8,18),wheel,.5,0,0).rotation.y=PI/2;sc.add(v)}
+ flag(id,path.getPointAt(.5));pipes.push({id,name,sp,im,N,t:Math.random(),col})}
+const PP=[
+[1,"Alimentation fraîche",COL.fr,[[-18,3,0],[-14.2,3,0]]],
+[11,"Liqueur mélangée",COL.hot,[[-11.8,1.2,0],[-10.4,1.2,0],[-10.4,1.8,0],[-9.8,1.8,0]]],
+[14,"Liqueur chaude",COL.hot,[[-4.2,1.8,0],[-3.2,1.8,0],[-3.2,2.4,0],[-2.1,2.4,0]]],
+[13,"Vapeur d’eau",COL.vap,[[-1,4.54,0],[-1,5.6,0],[-1,5.6,-7],[-1,3.2,-7]]],
+[18,"Condensat",COL.con,[[1,1.2,-7],[1,.7,-7],[1,.7,-11]]],
+[15,"Concentré",COL.hot,[[-1,.51,0],[-1,.3,0],[3.4,.3,0],[3.4,1.5,0],[4.4,1.5,0]]],
+[16,"Bouillie cristalline",COL.sl,[[7.6,1,0],[9.2,1,0],[9.2,1.9,0],[10.7,1.9,0]]],
+[17,"Cristaux ZnSO₄·7H₂O",COL.sl,[[14.5,.55,0],[14.5,.35,0],[19,.35,0]]],
+[8,"Liqueur mère",COL.hot,[[12.5,1.9,1],[12.5,1.9,3.5]]],
+[9,"Purge",COL.pur,[[12.5,1.9,3.5],[16,1.9,3.5],[16,.6,3.5],[16,.6,11]]],
+[10,"Recyclage (liqueur mère)",COL.rec,[[12.5,1.9,3.5],[12.5,1.9,7],[-.5,1.9,7],[-.5,.9,7],[-2.8,.9,7]]],
+[12,"Recyclage vers mixer",COL.rec,[[-3.4,1.75,7],[-3.4,3,7],[-13,3,7],[-13,3,1.2]]]];
+PP.forEach(a=>pipe(...a));
+/* ============ 6. INTERFACE ============ */
+[["Alimentation fraîche",COL.fr],["Liqueur chaude",COL.hot],["Vapeur",COL.vap],["Condensat",COL.con],["Bouillie cristalline",COL.sl],["Recyclage",COL.rec],["Purge",COL.pur]].forEach(([n,c])=>{const s=document.createElement("span");s.style.setProperty("--c",c);s.textContent=n;$("#leg").append(s)});
+const SL=[["F","Débit d’alimentation","kg/h",200,2000,10,0],["Te","T_evap","°C",60,100,1,0],["Tc","T_crist","°C",20,45,.5,1],["rr","Taux de recyclage","%",0,95,.25,2]];
+$("#tp").innerHTML='<h4 class="sec">Conditions opératoires</h4>'+SL.map(([k,l,u,a,b,s,d])=>`<div class="sl"><label>${l}<b class="mono" id="v${k}"></b></label><input type="range" id="s${k}" min="${a}" max="${b}" step="${s}" value="${P[k]}"><div class="rg mono"><span>${a}</span><span>${b}</span></div></div>`).join("")+
+ `<button id="nom" style="width:100%">Point nominal</button><p style="color:#64748b;margin:12px 0 0">Seuil thermodynamique : au-delà de T_crist = 39 °C, le sel peut passer en hexahydrate (ZnSO₄·6H₂O).</p>`;
+SL.forEach(([k,l,u,a,b,s,d])=>$("#s"+k).addEventListener("input",e=>{P[k]=+e.target.value;upd()}));
+$("#nom").onclick=()=>{P={...NOM};SL.forEach(([k])=>$("#s"+k).value=P[k]);upd()};
+const ROWS=[["Débit total (flux 11)",1125.79,1124.99,"S"],["Recyclage R (flux 12)",125.79,124.99,"R"],["Vapeur évaporée",724.54,724.10,"vap"],["Cristaux ZnSO₄ anhydre",262.65,263.16,"anh"],["Produit ZnSO₄·7H₂O",467.50,468.75,"prod"],["Liqueur mère",138.61,137.73,"ML"],["Purge (flux 9)",12.74,12.74,"pur"],["Rendement global (%)",86.30,86.40,"y"]];
+$("#tv").innerHTML=`<table><tr><th>Grandeur</th><th>DWSIM</th><th>Python</th><th>Écart</th><th>Live</th></tr>${ROWS.map((r,i)=>`<tr><td>${r[0]}</td><td class="mono">${fmt(r[1])}</td><td class="mono">${fmt(r[2])}</td><td class="mono d">${fmt(Math.abs(r[1]-r[2])/r[1]*100)} %</td><td class="mono" id="lv${i}"></td></tr>`).join("")}</table>
+<table style="margin-top:12px"><tr><th>Puissance DWSIM</th><th>kW</th><th>Live</th></tr><tr><td>E4 (chauffage)</td><td class="mono">+109,99</td><td class="mono" id="q4"></td></tr><tr><td>E3 (flash)</td><td class="mono">−46,66</td><td class="mono" id="q3"></td></tr><tr><td>CRY-1</td><td class="mono">−88,99</td><td class="mono" id="qc"></td></tr></table>
+<p style="color:#64748b">Écart = |DWSIM − Python| / DWSIM. La colonne « Live » suit les curseurs.</p>`;
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{document.querySelectorAll(".tab").forEach(x=>x.classList.toggle("on",x==b));$("#tp").style.display=b.dataset.t=="p"?"":"none";$("#tv").style.display=b.dataset.t=="v"?"":"none"});
+$("#col").onclick=()=>{$("#left").classList.toggle("c");$("#col").textContent=$("#left").classList.contains("c")?"▸":"▾"};
+let sel=null;
+function card(){const e=eqs.find(x=>x.id==sel);if(!e){$("#card").style.display="none";return}const f=flows();
+ const Q={mixer:0,heater:m.Q4,flash:m.Q3,cond:m.Qk,cry:m.Qc,spl:0,pump:m.R/1300/3600*3e5/1000},T={mixer:m.Tm,heater:P.Te,flash:P.Te,cond:45,cry:P.Tc,spl:P.Tc,pump:P.Tc}[e.id];
+ const q=Q[e.id],qs=e.id=="pump"?"≈ "+fmt(q,3)+" kW (hydraulique)":e.id=="cond"?"≈ "+fmt(q,1)+" kW (indicatif)":(q>0?"+":"")+fmt(q)+" kW";
+ $("#card").style.display="block";$("#card").innerHTML=`<button class="x" onclick="sel=null;card()" aria-label="Fermer">×</button><h2>${e.name}</h2><span class="tag mono">${e.tag}</span><div style="color:#475569">${e.role}</div>
+ <div style="color:#64748b;font-size:11px;margin-top:8px">Puissance thermique</div><div class="big mono">${qs}</div><dl><dt>Température</dt><dd class="mono">${fmt(T,1)} °C</dd></dl>${e.io.map(([t,ids])=>`<h3>${t}</h3><dl>${ids.map(i=>`<dt>Flux ${i} · ${pipes.find(p=>p.id==i).name}</dt><dd class="mono">${fmt(f[i])} kg/h</dd>`).join("")}</dl>`).join("")}`}
+function upd(){m=calc();SL.forEach(([k,l,u,a,b,s,d])=>$("#v"+k).textContent=fmt(P[k],d)+" "+u);
+ $("#k1").textContent=fmt(m.prod);$("#k2").textContent=fmt(m.y);$("#k3").textContent=fmt(m.vap);$("#k4").textContent=fmt(m.pur);
+ ROWS.forEach((r,i)=>$("#lv"+i).textContent=fmt(m[r[3]]));$("#q4").textContent=fmt(m.Q4);$("#q3").textContent=fmt(m.Q3);$("#qc").textContent=fmt(m.Qc);
+ const hot=P.Tc>=39;$("#alert").style.display=hot?"block":"none";ringM.color.set(hot?0xef4444:0x22c55e);ringM.emissive.set(hot?0xef4444:0x22c55e);
+ flashLiq.scale.y=.6+.4*Math.min(1,m.S/1400);card()}
+/* boutons */
+let xr=false,lab=true,tour=false,ti=0,tt=0,goal=null;
+$("#bx").onclick=e=>{xr=!xr;e.target.classList.toggle("on",xr);shells.forEach(s=>{s.transparent=xr;s.opacity=xr?.16:1;s.depthWrite=!xr;s.needsUpdate=true})};
+$("#bl").onclick=e=>{lab=!lab;e.target.classList.toggle("on",lab);labels.forEach(l=>l.el.style.display=lab?"":"none")};
+const setGoal=(t,off)=>{goal={p:t.clone().add(off),t:t.clone()}};
+$("#br").onclick=()=>{tour=false;$("#bt").classList.remove("on");goal={p:HOME.p.clone(),t:HOME.t.clone()}};
+$("#bt").onclick=e=>{tour=!tour;e.target.classList.toggle("on",tour);ti=0;tt=99};
+ctl.addEventListener("start",()=>{goal=null;tour=false;$("#bt").classList.remove("on")});
+$("#be").onclick=()=>{const f=flows(),rows=[["Flux","Désignation","Débit (kg/h)"],...pipes.map(p=>[p.id,p.name,f[p.id].toFixed(2)]),["","Cristaux ZnSO4 anhydre",m.anh.toFixed(2)],["","Rendement global (%)",m.y.toFixed(2)],["","Puissance E4 (kW)",m.Q4.toFixed(2)],["","Puissance E3 (kW)",m.Q3.toFixed(2)],["","Puissance CRY-1 (kW)",m.Qc.toFixed(2)],["","T_evap (°C)",P.Te],["","T_crist (°C)",P.Tc],["","Recyclage (%)",P.rr]];
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob(["\ufeff"+rows.map(r=>r.join(";")).join("\n")],{type:"text/csv"}));a.download="bilan_matiere_ZnSO4.csv";a.click()};
+/* étiquettes */
+const labels=eqs.map(e=>{const el=document.createElement("div");el.className="lb";el.textContent=e.tag+" · "+e.name;document.body.append(el);return{e,el}});
+/* survol / clic */
+const rc=new THREE.Raycaster(),mp=new THREE.Vector2(),pick=[];eqs.forEach(e=>e.g.traverse(o=>{if(o.isMesh&&!o.userData.np)pick.push(o)}));
+const hl=new THREE.BoxHelper(eqs[0].g,0x2563eb);hl.visible=false;sc.add(hl);let hov=null,down=null;
+function hit(ev){mp.set(ev.clientX/innerWidth*2-1,-(ev.clientY/innerHeight)*2+1);rc.setFromCamera(mp,cam);const h=rc.intersectObjects(pick,false)[0];if(!h)return null;let o=h.object;while(o&&!o.userData.eq)o=o.parent;return o}
+ren.domElement.addEventListener("pointermove",ev=>{if(ev.buttons)return;const o=hit(ev);if(o!==hov){hov=o;hl.visible=!!o;if(o)hl.setFromObject(o);ren.domElement.style.cursor=o?"pointer":"grab"}});
+ren.domElement.addEventListener("pointerdown",ev=>down=[ev.clientX,ev.clientY]);
+ren.domElement.addEventListener("pointerup",ev=>{if(!down||Math.hypot(ev.clientX-down[0],ev.clientY-down[1])>4)return;const o=hit(ev);sel=o?o.userData.eq:null;card()});
+addEventListener("resize",()=>{cam.aspect=innerWidth/innerHeight;vo();cam.updateProjectionMatrix();ren.setSize(innerWidth,innerHeight)});
+/* ============ 7. BOUCLE D’ANIMATION ============ */
+const clk=new THREE.Clock(),dm=new THREE.Object3D(),sb=V3(),Z=V3(0,0,1),tg=V3();
+function loop(){const dt=Math.min(clk.getDelta(),.05),T=clk.elapsedTime;const f=flows();
+ pipes.forEach(p=>{p.t+=dt*(.014+.09*Math.sqrt(f[p.id]/1125));for(let i=0;i<p.N;i++){const u=(i/p.N+p.t)%1;const k=Math.floor(u*400);dm.position.copy(p.sp[k]);tg.subVectors(p.sp[k+1],p.sp[k]).normalize();dm.quaternion.setFromUnitVectors(Z,tg);dm.updateMatrix();p.im.setMatrixAt(i,dm.matrix)}p.im.instanceMatrix.needsUpdate=true});
+ spin.forEach(s=>s.o.rotation.y+=dt*s.v);
+ const c=crystal;c.im.count=Math.round(c.N*Math.min(1,Math.max(.1,m.prod/470)));
+ for(let i=0;i<c.im.count;i++){const d=c.d[i];d.a+=dt*.25;d.y-=dt*d.v*.5;if(d.y<1.2+Math.random()*.01)d.y=4.4;dm.position.set(Math.cos(d.a)*d.r,d.y,Math.sin(d.a)*d.r);dm.rotation.set(d.a*3,d.a*2,0);dm.scale.setScalar(d.s);dm.updateMatrix();c.im.setMatrixAt(i,dm.matrix)}
+ dm.rotation.set(0,0,0);dm.scale.setScalar(1);c.im.instanceMatrix.needsUpdate=true;
+ if(P.Tc>=39)ringM.emissiveIntensity=.5+.5*Math.abs(Math.sin(T*5));else ringM.emissiveIntensity=.8;
+ if(tour){tt+=dt;if(tt>4){tt=0;if(ti==0)goal={p:HOME.p.clone(),t:HOME.t.clone()};else{const e=eqs[ti-1];setGoal(e.focus,V3(5.5,3.5,9.5))}ti=(ti+1)%(eqs.length+1)}}
+ if(goal){cam.position.lerp(goal.p,.04);ctl.target.lerp(goal.t,.04)}
+ ctl.update();if(hov)hl.setFromObject(hov);
+ if(lab)labels.forEach(({e,el})=>{sb.copy(e.top).project(cam);const v=sb.z<1;el.style.display=v?"":"none";el.style.left=(sb.x*.5+.5)*innerWidth+"px";el.style.top=(-sb.y*.5+.5)*innerHeight+"px"});
+ ren.render(sc,cam);requestAnimationFrame(loop)}
+upd();loop();
+</script></body></html>
