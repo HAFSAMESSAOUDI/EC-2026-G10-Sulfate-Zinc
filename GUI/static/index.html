@@ -2,7 +2,6 @@
 <html lang="fr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ZnSO₄·7H₂O – Simulateur évaporation-cristallisation</title>
-<meta name="claude:search" content="Application de simulation du procédé de production de sulfate de zinc heptahydraté par évaporation-cristallisation, calibrée sur une simulation DWSIM. On saisit les paramètres, on obtient bilans, énergies et graphes, avec historique, export CSV/PDF et lecture du brevet CN 112708777 B en chinois ou en français. Thème sombre type tableau de bord de génie des procédés.">
 <style>
 :root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:dark;--bg:#07131f;--card:rgba(15,38,58,.72);--line:rgba(120,200,230,.22);--tx:#e6f3fa;--mut:#8fb1c4;--ac:#2ee6c5;--ac2:#4aa8ff;--wa:#ffb84a}
 html{scroll-padding-top:env(safe-area-inset-top,0px)}
@@ -66,7 +65,7 @@ a.btn{text-decoration:none;display:inline-block}[hidden]{display:none!important}
 <section class="pg" id="patent"><h2>Documentation</h2>
 <div class="card"><h3>📥 Documents à télécharger</h3><div class="row"><a class="btn g" href="docs/brevet_CN112708777B_chinois.pdf" download>⬇ Brevet CN 112708777 B – version chinoise (PDF)</a><a class="btn g" href="docs/brevet_CN112708777B_francais.pdf" download>⬇ Brevet CN 112708777 B – traduction française (PDF)</a><a class="btn g" id="dwx" href="docs/sulfate_zinc.dwxmz" download hidden>⬇ Fichier DWSIM (sulfate_zinc.dwxmz)</a></div></div>
 <div class="card dw"><h3>Simulation DWSIM</h3><p class="note">DWSIM 10.2.16.0 · paquet thermodynamique NRTL (Electrolyte NRTL et Pitzer indisponibles en version gratuite) · solveur séquentiel avec recyclage R-1 convergé · le solide calculé est du ZnSO₄ anhydre, converti en heptahydrate par le facteur 1,78.</p>
-<div class="tbl"><table><tr><th>Grandeur (scénario nominal)</th><th>Valeur</th></tr><tr><td>Alimentation (28 °C, 34 % ZnSO₄)</td><td>1000 kg/h</td></tr><tr><td>HEATER (130 °C)</td><td>109,99 kW</td></tr><tr><td>FLASH SEPARATOR</td><td>−46,66 kW</td></tr><tr><td>CRY-1 (28 °C)</td><td>−88,99 kW</td></tr><tr><td>Cristaux ZnSO₄ anhydre</td><td>262,65 kg/h</td></tr><tr><td>Produit ZnSO₄·7H₂O</td><td>467,5 kg/h</td></tr><tr><td>Rendement de cristallisation</td><td>86,3 %</td></tr></table></div>
+<div class="tbl"><table><tr><th>Grandeur (scénario nominal)</th><th>Valeur</th></tr><tr><td>Alimentation (28 °C, 26,7 % ZnSO₄)</td><td>1000 kg/h</td></tr><tr><td>HEATER (130 °C)</td><td>109,99 kW</td></tr><tr><td>FLASH SEPARATOR</td><td>−46,66 kW</td></tr><tr><td>CRY-1 (28 °C)</td><td>−88,99 kW</td></tr><tr><td>Cristaux ZnSO₄ anhydre</td><td>262,65 kg/h</td></tr><tr><td>Produit ZnSO₄·7H₂O</td><td>467,5 kg/h</td></tr><tr><td>Rendement de cristallisation</td><td>86,3 %</td></tr></table></div>
 <h3 style="margin-top:16px">Flowsheet</h3><img src="img/flowsheet_dwsim.png" alt="Flowsheet DWSIM">
 <h3>Études de sensibilité DWSIM</h3><div class="grid"><img src="img/rendement_vs_T.png" alt="Rendement vs T"><img src="img/vapeur_vs_concentration.png" alt="Vapeur vs concentration"></div></div>
 <h3>Lecture en ligne du brevet</h3>
@@ -79,23 +78,75 @@ a.btn{text-decoration:none;display:inline-block}[hidden]{display:none!important}
 <div class="card"><div class="grid" id="fields"></div>
 <div class="row"><button class="btn" id="calc">Calculer</button><button class="btn g" data-go="home">← Accueil</button></div></div></section>
 
-<section class="pg" id="res"><h2>Résultats de la simulation</h2><div id="out"><div class="card">Aucun calcul pour l’instant. Lancez une simulation.</div></div></section>
+<section class="pg" id="res">
+  <h2>Résultats de la simulation</h2>
+  <div id="out"><div class="card">Aucun calcul pour l’instant. Lancez une simulation.</div></div>
+</section>
 
 <section class="pg" id="hist"><h2>Historique des calculs</h2><div class="card tbl" id="htab"></div><div class="row"><button class="btn g" id="clr">Effacer l’historique</button><button class="btn g" data-go="home">← Accueil</button></div></section>
 </main>
 <script>
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 for(let i=0;i<14;i++){const e=document.createElement("i");e.style.left=Math.random()*100+"%";e.style.animationDuration=14+Math.random()*20+"s";e.style.animationDelay=-Math.random()*20+"s";e.style.transform="scale("+(.5+Math.random())+")";$("#bg").appendChild(e)}
-const DEF={F:1000,w:34,Tf:28,Te:130,Tc:28,xc:76};
+const DEF={F:1000,w:26.7,Tf:28,Te:130,Tc:28,xc:76};
 const FIELDS=[["F","Débit du filtrat frais (kg/h)",50,5000],["w","Teneur en ZnSO₄ du filtrat (% massique)",10,45],["Tf","Température d’alimentation (°C)",10,60],["Te","Température d’évaporation (°C)",100,140],["Tc","Température de cristallisation (°C)",15,40],["xc","Concentration cible du concentré (% massique ZnSO₄)",50,76]];
 $("#fields").innerHTML=FIELDS.map(f=>`<div><label>${f[1]}</label><input type="number" id="i_${f[0]}" min="${f[2]}" max="${f[3]}" step="any"></div>`).join("");
 function setIn(v){FIELDS.forEach(f=>$("#i_"+f[0]).value=v[f[0]])}setIn(DEF);
-const XV=[[50,692.4],[55,703.3],[60,710.7],[65,716.2],[70,720.3],[76,724.1]];
-function interp(x){x=Math.min(76,Math.max(50,x));for(let i=1;i<XV.length;i++)if(x<=XV[i][0]){const a=XV[i-1],b=XV[i];return a[1]+(b[1]-a[1])*(x-a[0])/(b[0]-a[0])}return XV[5][1]}
-const yld=T=>Math.max(30,Math.min(99,88.9-0.3157*(T-20)));
-function model(p){const k=p.F/1000,r=p.w/34,Y=yld(p.Tc),cr=p.F*p.w/100*0.895*Y/100;
-return{Y,mix:p.F+125.79*k,vap:interp(p.xc)*k*((100-p.w)/66),cr,hep:cr*1.78,ml:138.61*k*r*((100-Y)/13.7),conc:351.46*k*r,
-qH:109.99*k*(p.Te-p.Tf)/102,qF:-46.66*k,qC:-88.99*k*r*(1+0.012*(28-p.Tc)),sat:0.43}}
+
+/* ============================================================
+   MODÈLE CORRIGÉ — aligné sur bilans.py
+   ============================================================ */
+function model(p) {
+  const k = p.F / 1000;
+  const alpha = 0.9075;
+  const C_sat = 0.4 + 0.01 * (p.Tc + 273.15 - 298.0);
+  const frac_concentre = p.xc / 100;
+
+  const m_ZnSO4_frais = p.F * p.w / 100;
+  const m_H2O_frais = p.F * (100 - p.w) / 100;
+
+  let R = 0, m_ZnSO4_dissous = 0, m_H2O_concentre = 0;
+  let m_ZnSO4_cristallise = 0, m_liqueur_mere = 0, m_vapeur = 0, debit_total = 0, m_concentre = 0, m_ZnSO4_total = 0;
+
+  for (let i = 0; i < 1000; i++) {
+    const m_ZnSO4_recycl = i === 0 ? 0 : alpha * m_ZnSO4_dissous;
+    const m_H2O_recycl = i === 0 ? 0 : alpha * m_H2O_concentre;
+
+    m_ZnSO4_total = m_ZnSO4_frais + m_ZnSO4_recycl;
+    const m_H2O_total = m_H2O_frais + m_H2O_recycl;
+    debit_total = m_ZnSO4_total + m_H2O_total;
+
+    m_concentre = m_ZnSO4_total / frac_concentre;
+    m_H2O_concentre = m_concentre - m_ZnSO4_total;
+    m_vapeur = m_H2O_total - m_H2O_concentre;
+
+    m_ZnSO4_dissous = C_sat * m_H2O_concentre;
+    m_ZnSO4_cristallise = Math.max(0, m_ZnSO4_total - m_ZnSO4_dissous);
+    m_liqueur_mere = m_H2O_concentre + m_ZnSO4_dissous;
+
+    const R_new = alpha * m_liqueur_mere;
+    if (Math.abs(R_new - R) < 1e-6) { R = R_new; break; }
+    R = R_new;
+  }
+
+  const Y = 100 * m_ZnSO4_cristallise / m_ZnSO4_total;
+  const hep = m_ZnSO4_cristallise * 1.78;
+
+  return {
+    Y,
+    mix: debit_total,
+    vap: m_vapeur,
+    cr: m_ZnSO4_cristallise,
+    hep,
+    ml: m_liqueur_mere,
+    conc: m_concentre,
+    qH: 109.99 * k * (p.Te - p.Tf) / 102,
+    qF: -46.66 * k,
+    qC: -88.99 * k * (1 + 0.012 * (28 - p.Tc)),
+    sat: C_sat
+  };
+}
+
 const f1=x=>x.toLocaleString("fr-FR",{maximumFractionDigits:1,minimumFractionDigits:1});
 function chart(pts,xl,yl,col,mark,title){const W=520,H=300,m={l:58,r:16,t:30,b:46};const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);const pad=(y1-y0||1)*.15;y0-=pad;y1+=pad;
 const X=v=>m.l+(v-x0)/(x1-x0||1)*(W-m.l-m.r),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);let s=`<svg class="ch" viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}"><text x="${W/2}" y="18" text-anchor="middle" fill="#e6f3fa" font-size="13">${title}</text>`;
@@ -104,12 +155,162 @@ for(let i=0;i<=5;i++){const v=x0+(x1-x0)*i/5;s+=`<text x="${X(v)}" y="${H-m.b+16
 s+=`<path d="${pts.map((p,i)=>(i?"L":"M")+X(p[0]).toFixed(1)+" "+Y(p[1]).toFixed(1)).join("")}" fill="none" stroke="${col}" stroke-width="2.5"/>`+pts.map(p=>`<circle cx="${X(p[0])}" cy="${Y(p[1])}" r="3" fill="${col}"/>`).join("");
 if(mark)s+=`<line x1="${X(mark[0])}" x2="${X(mark[0])}" y1="${m.t}" y2="${H-m.b}" stroke="#ffb84a" stroke-dasharray="4 4"/><circle cx="${X(mark[0])}" cy="${Y(mark[1])}" r="6" fill="#ffb84a"/><text x="${Math.min(X(mark[0])+8,W-110)}" y="${Math.max(Y(mark[1])-10,m.t+12)}" fill="#ffb84a" font-size="12">Votre cas : ${mark[1].toFixed(1)}</text>`;
 return s+`<text x="${W/2}" y="${H-6}" text-anchor="middle" fill="#8fb1c4" font-size="12">${xl}</text><text transform="translate(14 ${H/2}) rotate(-90)" text-anchor="middle" fill="#8fb1c4" font-size="12">${yl}</text></svg>`}
+
+/* --- DONUT DYNAMIQUE AMÉLIORÉ --- */
+function donutSVG(vap, cr, purge, total) {
+  const W = 560, H = 320;
+  const cx = 150, cy = 160, r = 100, sw = 26;
+  const C = 2 * Math.PI * r;
+  const gap = 5;
+  const uid = "dn" + Math.random().toString(36).slice(2, 7);
+
+  const data = [
+    { label: "Vapeur d'eau",   value: vap,   c1: "#7cc4ff", c2: "#2b7fff", glow: "#4aa8ff" },
+    { label: "Cristaux ZnSO₄", value: cr,    c1: "#6ff5dc", c2: "#12b89b", glow: "#2ee6c5" },
+    { label: "Purge",          value: purge, c1: "#ffd27a", c2: "#ff9a1f", glow: "#ffb84a" }
+  ];
+  const sum = data.reduce((a, b) => a + b.value, 0) || 1;
+
+  let defs = "";
+  data.forEach((d, i) => {
+    defs += `<linearGradient id="${uid}g${i}" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="${d.c1}"/><stop offset="100%" stop-color="${d.c2}"/>
+    </linearGradient>`;
+  });
+
+  let segs = "", offset = 0;
+  data.forEach((d, i) => {
+    const frac = d.value / sum;
+    const full = frac * C;
+    const len = Math.max(full - gap, 1);
+    segs += `<circle class="seg" cx="${cx}" cy="${cy}" r="${r}" fill="none"
+      stroke="url(#${uid}g${i})" stroke-width="${sw}"
+      stroke-dasharray="${len} ${C - len}" stroke-dashoffset="${-offset}"
+      transform="rotate(-90 ${cx} ${cy})"
+      style="--l:${len};--c:${C};--glow:${d.glow};animation-delay:${i * 0.25}s"/>`;
+    offset += full;
+  });
+
+  let ticks = "";
+  const rt = r + sw / 2 + 9;
+  for (let i = 0; i < 60; i++) {
+    const a = (i / 60) * 2 * Math.PI;
+    const long = i % 5 === 0;
+    const r2 = rt + (long ? 7 : 3.5);
+    ticks += `<line x1="${cx + rt * Math.cos(a)}" y1="${cy + rt * Math.sin(a)}"
+      x2="${cx + r2 * Math.cos(a)}" y2="${cy + r2 * Math.sin(a)}"
+      stroke="#8fb1c4" stroke-opacity="${long ? 0.55 : 0.25}" stroke-width="${long ? 1.4 : 1}"/>`;
+  }
+
+  let legend = "";
+  let ly = 52;
+  data.forEach((d, i) => {
+    const pct = (d.value / sum) * 100;
+    legend += `
+      <g class="card" style="animation-delay:${0.4 + i * 0.15}s">
+        <rect x="330" y="${ly}" width="208" height="68" rx="12" fill="#ffffff" fill-opacity="0.04"
+              stroke="#ffffff" stroke-opacity="0.08"/>
+        <rect x="330" y="${ly + 14}" width="4" height="40" rx="2" fill="url(#${uid}g${i})"/>
+        <text x="348" y="${ly + 26}" fill="#e6f3fa" font-size="13" font-weight="600">${d.label}</text>
+        <text x="348" y="${ly + 44}" fill="#8fb1c4" font-size="12">${d.value.toFixed(1)} kg/h</text>
+        <text x="526" y="${ly + 30}" text-anchor="end" fill="${d.c1}" font-size="20" font-weight="700">${pct.toFixed(1)}<tspan font-size="11" dx="2">%</tspan></text>
+        <rect x="348" y="${ly + 54}" width="176" height="4" rx="2" fill="#ffffff" fill-opacity="0.08"/>
+        <rect x="348" y="${ly + 54}" width="${(176 * pct) / 100}" height="4" rx="2" fill="url(#${uid}g${i})"/>
+      </g>`;
+    ly += 80;
+  });
+
+  const err = Math.abs(sum - total) / (total || 1) * 100;
+  const ok = err < 0.5;
+
+  return `<svg viewBox="0 0 ${W} ${H}" style="width:100%;height:auto;font-family:'Inter','Segoe UI',system-ui,sans-serif">
+    <style>
+      .seg{filter:drop-shadow(0 0 6px var(--glow));transition:stroke-width .25s, filter .25s;cursor:pointer;
+           animation:${uid}draw 1.1s cubic-bezier(.22,.8,.3,1) both}
+      .seg:hover{stroke-width:${sw + 8};filter:drop-shadow(0 0 14px var(--glow))}
+      .card{animation:${uid}fade .6s ease both}
+      @keyframes ${uid}draw{from{stroke-dasharray:0 var(--c)}to{stroke-dasharray:var(--l) var(--c)}}
+      @keyframes ${uid}fade{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+    </style>
+    <defs>
+      ${defs}
+      <radialGradient id="${uid}core" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#12344f"/><stop offset="100%" stop-color="#0a2236"/>
+      </radialGradient>
+    </defs>
+
+    ${ticks}
+    <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="#ffffff" stroke-opacity="0.05" stroke-width="${sw}"/>
+    ${segs}
+    <circle cx="${cx}" cy="${cy}" r="${r - sw / 2 - 6}" fill="url(#${uid}core)" stroke="#ffffff" stroke-opacity="0.08"/>
+
+    <text x="${cx}" y="${cy - 22}" text-anchor="middle" fill="#8fb1c4" font-size="10" letter-spacing="2">ALIMENTATION</text>
+    <text x="${cx}" y="${cy + 14}" text-anchor="middle" fill="#ffffff" font-size="30" font-weight="800">${total.toFixed(0)}</text>
+    <text x="${cx}" y="${cy + 32}" text-anchor="middle" fill="#8fb1c4" font-size="12">kg/h</text>
+    <text x="${cx}" y="${cy + 52}" text-anchor="middle" fill="${ok ? "#2ee6c5" : "#ffb84a"}" font-size="10">
+      ${ok ? "✓ Bilan matière équilibré" : "⚠ Écart bilan : " + err.toFixed(1) + " %"}
+    </text>
+
+    <text x="330" y="32" fill="#e6f3fa" font-size="12" font-weight="700" letter-spacing="1.5">SORTIES MATIÈRE</text>
+    <line x1="330" y1="40" x2="538" y2="40" stroke="#ffffff" stroke-opacity="0.12"/>
+    ${legend}
+  </svg>`;
+}
+
+/* --- TABLEAU COMPARAISON DYNAMIQUE --- */
+function comparaisonTable(p, m) {
+  const rows = [
+    ["Débit total traité", "kg/h", 1125.79, m.mix],
+    ["Recyclage R", "kg/h", 125.79, m.mix - p.F],
+    ["Vapeur évaporée", "kg/h", 724.54, m.vap],
+    ["ZnSO₄ anhydre", "kg/h", 262.65, m.cr],
+    ["ZnSO₄·7H₂O", "kg/h", 467.50, m.hep],
+    ["Liqueur mère", "kg/h", 138.61, m.ml],
+    ["Purge", "kg/h", 12.74, m.ml * (1 - 0.9075)],
+    ["Rendement", "%", 86.30, m.Y]
+  ];
+  let html = `<table><tr><th>Grandeur</th><th>Unité</th><th>DWSIM</th><th>Python</th><th>Écart (%)</th></tr>`;
+  rows.forEach(r => {
+    const ecart = r[2] !== 0 ? Math.abs(r[2] - r[3]) / Math.abs(r[2]) * 100 : 0;
+    html += `<tr><td>${r[0]}</td><td>${r[1]}</td><td>${r[2].toFixed(2)}</td><td>${r[3].toFixed(2)}</td><td>${ecart.toFixed(2)} %</td></tr>`;
+  });
+  html += `</table>`;
+  return html;
+}
+
 let cur=null;
 function show(r){cur=r;const{p,m}=r;const rows=[["Débit après mélange (alimentation + recyclage)",m.mix,"kg/h"],["Concentré (sortie flash liquide)",m.conc,"kg/h"],["Vapeur d’eau évaporée",m.vap,"kg/h"],["Cristaux ZnSO₄ anhydre",m.cr,"kg/h"],["Produit ZnSO₄·7H₂O (× 1,78)",m.hep,"kg/h"],["Liqueur mère",m.ml,"kg/h"],["Puissance HEATER",m.qH,"kW"],["Puissance FLASH",m.qF,"kW"],["Puissance CRY-1",m.qC,"kW"]];
-const yp=[],vp=[],fp=[];for(let T=20;T<=35;T++)yp.push([T,yld(T)]);for(let x=50;x<=76;x+=2)vp.push([x,interp(x)*p.F/1000*((100-p.w)/66)]);for(let F=200;F<=2000;F+=200)fp.push([F,model({...p,F}).hep]);
+const yp=[],vp=[],fp=[];
+for(let T=20;T<=35;T++)yp.push([T,model({...p,Tc:T}).Y]);
+for(let x=50;x<=76;x+=2)vp.push([x,model({...p,xc:x}).vap]);
+for(let F=200;F<=2000;F+=200)fp.push([F,model({...p,F}).hep]);
+const donut = donutSVG(m.vap, m.cr, m.ml * (1 - 0.9075), p.F);
+const compTable = comparaisonTable(p, m);
+
 $("#out").innerHTML=`<div class="kpi"><div><small>Produit ZnSO₄·7H₂O</small><b>${f1(m.hep)}</b> <em>kg/h</em></div><div><small>Rendement de cristallisation</small><b>${f1(m.Y)}</b> <em>%</em></div><div><small>Vapeur d’eau</small><b>${f1(m.vap)}</b> <em>kg/h</em></div><div><small>Énergie spécifique</small><b>${f1(m.qH/m.hep*1000)}</b> <em>kWh/t produit</em></div><div><small>Énergie totale chauffage</small><b>${f1(m.qH)}</b> <em>kW</em></div></div>
 <div class="card" style="margin-top:18px"><h3>Bilans (modèle calibré DWSIM · NRTL)</h3><div class="tbl"><table><tr><th>Flux / bloc</th><th>Valeur</th><th>Unité</th></tr>${rows.map(x=>`<tr><td>${x[0]}</td><td>${f1(x[1])}</td><td>${x[2]}</td></tr>`).join("")}</table></div>
-<p class="note">Entrées : ${FIELDS.map(f=>f[1].split(" (")[0]+" = "+p[f[0]]).join(" · ")}. Le solide DWSIM est du ZnSO₄ anhydre ; le produit commercial est obtenu avec le facteur 287,56/161,44 = 1,78. Les écarts de bilan global sont hérités du scénario DWSIM nominal.</p></div>
+<p class="note">Entrées : ${FIELDS.map(f=>f[1].split(" (")[0]+" = "+p[f[0]]).join(" · ")}. Le solide DWSIM est du ZnSO₄ anhydre ; le produit commercial est obtenu avec le facteur 287,56/161,44 = 1,78.</p></div>
+
+<div class="card" style="margin-top:22px">
+  <h3> Répartition des sorties matière (calcul dynamique)</h3>
+  <div class="grid">
+    <div>${donut}</div>
+    <div>
+      <ul style="line-height:1.8;font-size:14px;padding-left:18px">
+        <li><b>Productivité :</b> ${f1(m.hep)} kg/h de ZnSO₄·7H₂O commercial.</li>
+        <li><b>Efficacité du recyclage :</b> recyclage de ${f1(m.mix - p.F)} kg/h.</li>
+        <li><b>Bilan thermique :</b> ${f1(m.qH)} kW au Heater contre ${f1(m.qC)} kW extraits à CRY-1.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-top:22px">
+  <h3> Validation croisée : DWSIM vs Python</h3>
+  <div class="tbl">${compTable}</div>
+  <p class="note">Les écarts sont recalculés à partir des valeurs DWSIM de référence et des valeurs Python issues du modèle.</p>
+</div>
+
 <div class="grid"><div class="card">${chart(yp,"Température de cristallisation (°C)","Rendement (%)","#4aa8ff",[p.Tc,m.Y],"Rendement vs température de cristallisation")}</div>
 <div class="card">${chart(vp,"Concentration cible (% massique ZnSO₄)","Vapeur évaporée (kg/h)","#ffb84a",[p.xc,m.vap],"Vapeur vs concentration cible")}</div>
 <div class="card">${chart(fp,"Débit de filtrat frais (kg/h)","ZnSO₄·7H₂O produit (kg/h)","#2ee6c5",[p.F,m.hep],"Production vs débit d’alimentation")}</div></div>
